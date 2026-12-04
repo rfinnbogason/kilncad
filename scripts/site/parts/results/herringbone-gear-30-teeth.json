@@ -1,0 +1,236 @@
+{
+  "slug": "herringbone-gear-30-teeth",
+  "scene": {
+    "projectId": null,
+    "projectName": "Kiln design",
+    "notice": "MCP cleared selection",
+    "selectedIds": [],
+    "shapeCount": 1,
+    "workspace": {
+      "width": 200,
+      "depth": 200,
+      "sizePreset": "200 x 200 mm",
+      "printer": "",
+      "gridBlockPreset": "5 mm",
+      "gridBlockSize": 5,
+      "gridColor": "#7d8b99",
+      "gridMajorInterval": 5,
+      "gridMajorColor": "",
+      "background": "#eef1f4",
+      "surfaceColor": "#fbfcfd",
+      "showAxes": true,
+      "showPlateLabels": true,
+      "gridLinesGrow": true,
+      "edgeLines": false,
+      "edgeColor": "#000000",
+      "strongHoles": false,
+      "holeOpacity": 0,
+      "showShadows": true,
+      "cameraInertia": true,
+      "fastMode": false,
+      "shadeContrast": 0,
+      "softLighting": false,
+      "shadowStrength": 100,
+      "shadowSoftness": 0,
+      "lightAzimuth": 43,
+      "lightElevation": 52,
+      "sketchBackground": "#f4f6f8",
+      "sketchGridColor": "#e8742e",
+      "sketchPlateColor": "#ffffff",
+      "overhangAngle": 45,
+      "showGrid": true,
+      "clickToPlaceShapes": true,
+      "selectBeforeMove": false,
+      "frameByDirection": false,
+      "pasteCentered": false,
+      "moveAlongShapeAxes": false,
+      "showShapeWorkplaneWhileMoving": false,
+      "doubleClickOpensSketch": true,
+      "doubleClickOpensGroup": true,
+      "doubleClickCentersView": true,
+      "objectSnap": true,
+      "stlAsDownload": false,
+      "kilnAsDownload": false,
+      "confirmTabClose": false,
+      "dimensionsAlwaysVisible": true,
+      "dimensionAxisColors": false,
+      "showRotationAngles": true,
+      "showSlideArrows": true,
+      "startWithScrollbars": false,
+      "viewBarOpensOnHover": false,
+      "showStepNotices": true,
+      "viewCubeKeepsTurn": false,
+      "zoomSpeed": 5,
+      "panSpeed": 5,
+      "mouseScheme": "kiln",
+      "units": "Metric (Default)",
+      "inchFormat": "fraction",
+      "scale": "1:1 (millimeters)",
+      "accuracy": 2,
+      "historyLimit": 100,
+      "booleanTriangleLimit": 250000,
+      "customSnapGrids": [],
+      "shapeCustomizations": {}
+    },
+    "snap": "1.0 mm",
+    "shapes": [
+      {
+        "id": "gear-eda3c8ad-76fb-4373-9b9e-2f3d27030f8b",
+        "name": "Herringbone gear 30T",
+        "kind": "gear",
+        "color": "#ff6a00",
+        "hole": false,
+        "locked": false,
+        "hidden": false,
+        "position": {
+          "x": 0,
+          "z": 0,
+          "elevation": 0
+        },
+        "dimensions": {
+          "width": 64,
+          "depth": 64,
+          "height": 10,
+          "size": 64
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "mirror": {
+          "x": false,
+          "y": false,
+          "z": false
+        },
+        "rotationPivot": null,
+        "edgeTreatments": [],
+        "settings": {
+          "teeth": 30,
+          "toothSize": 2.5,
+          "centerHoleSize": 8,
+          "gearType": "herringbone",
+          "helixAngle": 22.5,
+          "helixQuality": 16,
+          "gearProfile": "involute",
+          "gearPressureAngle": 20,
+          "gearBacklash": 0.2,
+          "gearRim": 3
+        },
+        "groupedCount": 0,
+        "importedTriangles": 0,
+        "cadDisplayEdgeCount": null,
+        "sketchPointCount": 0,
+        "sketchSegmentCount": 0
+      }
+    ],
+    "openGroup": null,
+    "openGroups": [],
+    "workplane": {
+      "onBase": true,
+      "hidden": false,
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      }
+    },
+    "attachments": [],
+    "selectionSets": []
+  },
+  "check": {
+    "scope": "design",
+    "nozzleMm": 0.4,
+    "minimumWallMm": 0.8,
+    "warnings": 0,
+    "thinWalls": {
+      "measured": true,
+      "thinnestMm": null,
+      "areaMm2": 0,
+      "places": []
+    },
+    "floating": [],
+    "smallContact": [],
+    "overhangs": {
+      "angle": 45,
+      "areaMm2": 0,
+      "steepestDegrees": 21.8,
+      "steepestOn": "Herringbone gear 30T"
+    },
+    "openMeshes": [],
+    "pieces": [
+      {
+        "key": "piece-1",
+        "ids": [
+          "gear-eda3c8ad-76fb-4373-9b9e-2f3d27030f8b"
+        ],
+        "name": "Herringbone gear 30T",
+        "onPlate": true,
+        "floating": false,
+        "heightMm": 10,
+        "footprintMm2": 2722.69
+      }
+    ],
+    "unchecked": [],
+    "joined": true,
+    "note": "Measured on the triangle meshes the slicer gets, overlapping bodies joined. A wall below minimumWallMm (two lines of the nozzle) is thin; thin places under 1 mm² and sharp edges are left out. A piece within 0.05 mm of the plate or of a piece that stands stands; smallContact: under 0.5 mm² of footprint (its cross-section 0.1 mm above the plate) per mm of height. Points: x, z (towards the front) and elevation in mm."
+  },
+  "estimate": {
+    "scope": "design",
+    "material": "pla",
+    "densityGPerCm3": 1.24,
+    "filamentDiameterMm": 1.75,
+    "volumeMm3": 27229.1,
+    "volumeCm3": 27.229,
+    "grams": 33.76,
+    "filamentMeters": 11.321,
+    "solids": 1,
+    "bodies": 1,
+    "unionFailed": 0,
+    "note": "volumeMm3, grams and filamentMeters are for a solid body, the upper bound. `estimate` is a rough guess with the walls and the infill, as the export window shows it; the slicer's own settings decide the real number.",
+    "estimate": {
+      "infillPercent": 15,
+      "walls": 2,
+      "printedVolumeMm3": 11091.9,
+      "grams": 13.75,
+      "filamentMeters": 4.611
+    }
+  },
+  "stl": {
+    "format": "stl",
+    "fileName": "Kiln design.stl",
+    "bytes": 1632084,
+    "bodies": 1,
+    "triangles": 32640,
+    "mergedBodies": 0,
+    "failedMerges": 0,
+    "loosePiecesLeftOut": 0,
+    "path": "site\\parts\\herringbone-gear-30-teeth\\herringbone-gear-30-teeth.stl"
+  },
+  "threeMf": {
+    "format": "3mf",
+    "fileName": "Kiln design.3mf",
+    "bytes": 350222,
+    "bodies": 1,
+    "triangles": 32640,
+    "mergedBodies": 0,
+    "failedMerges": 0,
+    "loosePiecesLeftOut": 0,
+    "path": "site\\parts\\herringbone-gear-30-teeth\\herringbone-gear-30-teeth.3mf"
+  },
+  "project": {
+    "fileName": "Kiln design.kiln",
+    "bytes": 125874,
+    "objects": 1,
+    "historySteps": 1,
+    "historyView": false,
+    "path": "site\\parts\\herringbone-gear-30-teeth\\herringbone-gear-30-teeth.kiln",
+    "overwritten": false
+  },
+  "image": true
+}

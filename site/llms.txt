@@ -1,0 +1,23 @@
+# Kiln CAD
+
+> Kiln CAD (kilncad.com) is a Windows desktop app for designing parts to 3D print. You describe a part to the AI app you already use (Claude Desktop, Claude Code, Cursor, Codex or another app that supports MCP, the Model Context Protocol); the AI builds it as real CAD geometry in Kiln while you watch, and you adjust any size by hand. Kiln exports STL, 3MF and STEP for slicers such as PrusaSlicer, Bambu Studio, OrcaSlicer and Cura.
+
+Key facts:
+
+- Price: US$15.99 once, no subscription. The editor is free to use by hand; the licence connects your AI app (up to 3 computers). 14-day refunds.
+- Platform: Windows 10 and 11 (64-bit). macOS is planned, not available yet.
+- AI: Kiln doesn't include or resell an AI. It connects the AI app the user already has, over MCP. Claude Desktop and Claude Code connect in one click; other MCP apps by pasting settings. No API key needed.
+- Modelling: real millimetres (or inches) to two decimals; solids and holes, fillets, chamfers, threads, hollowing, text, patterns, mirroring, splitting; 40+ ready-made parametric shapes (gears, hinges, Gridfinity bins and more); print checks for overhangs and wall thickness.
+- Files: opens STL, OBJ, 3MF, STEP and SVG; exports STL, 3MF (with colours), STEP, OBJ, SVG and DXF.
+- Privacy: designs stay on the user's computer; the website uses no cookies.
+- Open source: GNU AGPL 3.0, source at https://github.com/rfinnbogason/kilncad
+- Kiln is independent and not affiliated with Anthropic, OpenAI or other AI companies.
+
+## Pages
+
+- [Home](https://kilncad.com/): what Kiln does, how it works, pricing and FAQ
+- [Download](https://kilncad.com/download): installer for Windows, system requirements, updating
+- [Free printable parts](https://kilncad.com/parts/): parts designed in Kiln, with STL and 3MF downloads and their measurements
+- [Connect your AI](https://kilncad.com/connect): connect Claude Desktop, Claude Code or another MCP app to Kiln, step by step
+- [Support](https://kilncad.com/support): setup, licence keys, connecting an AI app, bug reports
+- [Refunds](https://kilncad.com/refunds) and [Privacy](https://kilncad.com/privacy)

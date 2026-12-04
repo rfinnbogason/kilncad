@@ -1,0 +1,310 @@
+{
+  "slug": "m10-bolt-and-nut",
+  "scene": {
+    "projectId": null,
+    "projectName": "Kiln design",
+    "notice": "MCP cleared selection",
+    "selectedIds": [],
+    "shapeCount": 2,
+    "workspace": {
+      "width": 200,
+      "depth": 200,
+      "sizePreset": "200 x 200 mm",
+      "printer": "",
+      "gridBlockPreset": "5 mm",
+      "gridBlockSize": 5,
+      "gridColor": "#7d8b99",
+      "gridMajorInterval": 5,
+      "gridMajorColor": "",
+      "background": "#eef1f4",
+      "surfaceColor": "#fbfcfd",
+      "showAxes": true,
+      "showPlateLabels": true,
+      "gridLinesGrow": true,
+      "edgeLines": false,
+      "edgeColor": "#000000",
+      "strongHoles": false,
+      "holeOpacity": 0,
+      "showShadows": true,
+      "cameraInertia": true,
+      "fastMode": false,
+      "shadeContrast": 0,
+      "softLighting": false,
+      "shadowStrength": 100,
+      "shadowSoftness": 0,
+      "lightAzimuth": 43,
+      "lightElevation": 52,
+      "sketchBackground": "#f4f6f8",
+      "sketchGridColor": "#e8742e",
+      "sketchPlateColor": "#ffffff",
+      "overhangAngle": 45,
+      "showGrid": true,
+      "clickToPlaceShapes": true,
+      "selectBeforeMove": false,
+      "frameByDirection": false,
+      "pasteCentered": false,
+      "moveAlongShapeAxes": false,
+      "showShapeWorkplaneWhileMoving": false,
+      "doubleClickOpensSketch": true,
+      "doubleClickOpensGroup": true,
+      "doubleClickCentersView": true,
+      "objectSnap": true,
+      "stlAsDownload": false,
+      "kilnAsDownload": false,
+      "confirmTabClose": false,
+      "dimensionsAlwaysVisible": true,
+      "dimensionAxisColors": false,
+      "showRotationAngles": true,
+      "showSlideArrows": true,
+      "startWithScrollbars": false,
+      "viewBarOpensOnHover": false,
+      "showStepNotices": true,
+      "viewCubeKeepsTurn": false,
+      "zoomSpeed": 5,
+      "panSpeed": 5,
+      "mouseScheme": "kiln",
+      "units": "Metric (Default)",
+      "inchFormat": "fraction",
+      "scale": "1:1 (millimeters)",
+      "accuracy": 2,
+      "historyLimit": 100,
+      "booleanTriangleLimit": 250000,
+      "customSnapGrids": [],
+      "shapeCustomizations": {}
+    },
+    "snap": "1.0 mm",
+    "shapes": [
+      {
+        "id": "thread-cf1af0ee-3eb8-4131-a45a-f96b0880d74a",
+        "name": "M10 bolt",
+        "kind": "thread",
+        "color": "#ff6a00",
+        "hole": false,
+        "locked": false,
+        "hidden": false,
+        "position": {
+          "x": -15,
+          "z": 0,
+          "elevation": 0
+        },
+        "dimensions": {
+          "width": 18.475208614068023,
+          "depth": 16,
+          "height": 36.4,
+          "size": 18.475208614068023
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "mirror": {
+          "x": false,
+          "y": false,
+          "z": false
+        },
+        "rotationPivot": null,
+        "edgeTreatments": [],
+        "settings": {
+          "threadRole": "screw",
+          "threadHead": "hex",
+          "threadHand": "right",
+          "threadProfile": "v",
+          "threadDiameter": 10,
+          "threadPitch": 1.5,
+          "threadClearance": 0.4,
+          "threadBoltClearance": 0,
+          "threadAxialClearance": 0,
+          "threadDepth": 0.8118988160479111,
+          "threadFlankAngle": 60,
+          "threadQuality": 48,
+          "threadHeadHeight": 7,
+          "threadChamfer": 1.5,
+          "threadChamferBottom": 1.5,
+          "threadHeadChamfer": 0,
+          "threadSize": "M10"
+        },
+        "groupedCount": 0,
+        "importedTriangles": 0,
+        "cadDisplayEdgeCount": null,
+        "sketchPointCount": 0,
+        "sketchSegmentCount": 0
+      },
+      {
+        "id": "thread-1f155528-3765-4914-a3a1-f526d8a45887",
+        "name": "M10 nut",
+        "kind": "thread",
+        "color": "#ff6a00",
+        "hole": false,
+        "locked": false,
+        "hidden": false,
+        "position": {
+          "x": 15,
+          "z": 0,
+          "elevation": 0
+        },
+        "dimensions": {
+          "width": 18.475208614068023,
+          "depth": 16,
+          "height": 8,
+          "size": 18.475208614068023
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "mirror": {
+          "x": false,
+          "y": false,
+          "z": false
+        },
+        "rotationPivot": null,
+        "edgeTreatments": [],
+        "settings": {
+          "threadRole": "nut",
+          "threadHead": "cylinder",
+          "threadHand": "right",
+          "threadProfile": "v",
+          "threadDiameter": 10,
+          "threadPitch": 1.5,
+          "threadClearance": 0.4,
+          "threadBoltClearance": 0,
+          "threadAxialClearance": 0,
+          "threadDepth": 0.8118988160479111,
+          "threadFlankAngle": 60,
+          "threadQuality": 48,
+          "threadHeadHeight": 0,
+          "threadChamfer": 0.8118988160479111,
+          "threadChamferBottom": 0.8118988160479111,
+          "threadHeadChamfer": 0,
+          "threadSize": "M10"
+        },
+        "groupedCount": 0,
+        "importedTriangles": 0,
+        "cadDisplayEdgeCount": null,
+        "sketchPointCount": 0,
+        "sketchSegmentCount": 0
+      }
+    ],
+    "openGroup": null,
+    "openGroups": [],
+    "workplane": {
+      "onBase": true,
+      "hidden": false,
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      }
+    },
+    "attachments": [],
+    "selectionSets": []
+  },
+  "check": {
+    "scope": "design",
+    "nozzleMm": 0.4,
+    "minimumWallMm": 0.8,
+    "warnings": 1,
+    "thinWalls": {
+      "measured": true,
+      "thinnestMm": null,
+      "areaMm2": 0,
+      "places": []
+    },
+    "floating": [],
+    "smallContact": [],
+    "overhangs": {
+      "angle": 45,
+      "areaMm2": 611.98,
+      "steepestDegrees": 60,
+      "steepestOn": "M10 nut"
+    },
+    "openMeshes": [],
+    "pieces": [
+      {
+        "key": "piece-1",
+        "ids": [
+          "thread-cf1af0ee-3eb8-4131-a45a-f96b0880d74a"
+        ],
+        "name": "M10 bolt",
+        "onPlate": true,
+        "floating": false,
+        "heightMm": 36.4,
+        "footprintMm2": 221.7
+      },
+      {
+        "key": "piece-2",
+        "ids": [
+          "thread-1f155528-3765-4914-a3a1-f526d8a45887"
+        ],
+        "name": "M10 nut",
+        "onPlate": true,
+        "floating": false,
+        "heightMm": 8,
+        "footprintMm2": 112.22
+      }
+    ],
+    "unchecked": [],
+    "joined": true,
+    "note": "Measured on the triangle meshes the slicer gets, overlapping bodies joined. A wall below minimumWallMm (two lines of the nozzle) is thin; thin places under 1 mm² and sharp edges are left out. A piece within 0.05 mm of the plate or of a piece that stands stands; smallContact: under 0.5 mm² of footprint (its cross-section 0.1 mm above the plate) per mm of height. Points: x, z (towards the front) and elevation in mm."
+  },
+  "estimate": {
+    "scope": "design",
+    "material": "pla",
+    "densityGPerCm3": 1.24,
+    "filamentDiameterMm": 1.75,
+    "volumeMm3": 4598.4,
+    "volumeCm3": 4.598,
+    "grams": 5.7,
+    "filamentMeters": 1.912,
+    "solids": 2,
+    "bodies": 2,
+    "unionFailed": 0,
+    "note": "volumeMm3, grams and filamentMeters are for a solid body, the upper bound. `estimate` is a rough guess with the walls and the infill, as the export window shows it; the slicer's own settings decide the real number.",
+    "estimate": {
+      "infillPercent": 15,
+      "walls": 2,
+      "printedVolumeMm3": 2978.7,
+      "grams": 3.69,
+      "filamentMeters": 1.238
+    }
+  },
+  "stl": {
+    "format": "stl",
+    "fileName": "Kiln design.stl",
+    "bytes": 922484,
+    "bodies": 2,
+    "triangles": 18448,
+    "mergedBodies": 0,
+    "failedMerges": 0,
+    "loosePiecesLeftOut": 0,
+    "path": "site\\parts\\m10-bolt-and-nut\\m10-bolt-and-nut.stl"
+  },
+  "threeMf": {
+    "format": "3mf",
+    "fileName": "Kiln design.3mf",
+    "bytes": 167219,
+    "bodies": 2,
+    "triangles": 18448,
+    "mergedBodies": 0,
+    "failedMerges": 0,
+    "loosePiecesLeftOut": 0,
+    "path": "site\\parts\\m10-bolt-and-nut\\m10-bolt-and-nut.3mf"
+  },
+  "project": {
+    "fileName": "Kiln design.kiln",
+    "bytes": 117447,
+    "objects": 2,
+    "historySteps": 1,
+    "historyView": false,
+    "path": "site\\parts\\m10-bolt-and-nut\\m10-bolt-and-nut.kiln",
+    "overwritten": false
+  },
+  "image": true
+}

@@ -341,6 +341,7 @@ section { padding: clamp(56px, 8vw, 104px) 0; }
 .numbered li { display: grid; grid-template-columns: 34px 1fr; gap: 16px; align-items: start; counter-increment: n; }
 .numbered li::before { content: counter(n); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--cyan); color: var(--cyan); font: 700 15px/1 var(--display); }
 .numbered strong { color: var(--text); }
+.prose code.prompt { display: block; margin: 10px 0 12px; padding: 12px 14px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--raised); font-size: 14px; line-height: 1.55; white-space: normal; color: var(--text); }
 
 /* ---------- footer ---------- */
 .site-foot { border-top: 1px solid var(--line); background: var(--sheet); padding: 40px 0 34px; font-size: 14.5px; }
@@ -382,3 +383,25 @@ section { padding: clamp(56px, 8vw, 104px) 0; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   html { scroll-behavior: auto; }
 }
+
+/* ---------- free parts (/parts) ---------- */
+.part-layout { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 28px; align-items: start; margin-bottom: 36px; }
+.part-figure { margin: 0; }
+.part-files { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 22px; display: grid; gap: 14px; }
+.part-files h2 { font: 700 20px var(--display); color: var(--text); margin: 0; }
+.file-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.file-list li { display: grid; gap: 4px; }
+.file-list .btn { justify-content: space-between; width: 100%; }
+.file-list span { font-size: 13px; color: var(--muted); }
+.part-files .fine { font-size: 13px; color: var(--muted); margin: 0; }
+.muted { color: var(--muted); }
+.related { display: flex; flex-wrap: wrap; gap: 10px 18px; padding-left: 18px; }
+.part-cat { margin-bottom: 40px; }
+.part-cat h2 { font: 700 24px var(--display); color: var(--text); margin: 0 0 16px; }
+.part-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+.part-card { display: grid; gap: 6px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px; color: var(--text-body); text-decoration: none; }
+.part-card:hover, .part-card:focus-visible { border-color: var(--orange); }
+.part-card img { width: 100%; height: auto; border-radius: 8px; aspect-ratio: 1200 / 791; object-fit: cover; }
+.part-card strong { color: var(--text); font-weight: 600; }
+.part-card span { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+@media (max-width: 860px) { .part-layout { grid-template-columns: 1fr; } }

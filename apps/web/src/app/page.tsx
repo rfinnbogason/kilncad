@@ -7,6 +7,7 @@ import { Archive, ArchiveRestore, Check, History, CheckSquare, Clock3, Copy, Cop
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState, type DragEvent } from "react";
 import { AppFooter } from "@/components/AppFooter";
 import { ClaudeChatPanel } from "@/components/ClaudeChatPanel";
+import { AiStatusButton } from "@/components/AiStatusButton";
 import { KilnSetup } from "@/components/KilnSetup";
 import { LanguageSwitch } from "@/components/LanguageSwitch";
 import { ThemeSwitch } from "@/components/ThemeSwitch";
@@ -3470,6 +3471,7 @@ export default function Home() {
               onThemePreferenceChange={setAppTheme}
             />
             {view === "editor" ? <ClaudeChatPanel /> : null}
+            {view === "editor" ? <AiStatusButton /> : null}
           </div>
         </SafeModeErrorBoundary>
       ) : null}

@@ -3,17 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kiln — describe a part, print it</title>
-<meta name="description" content="Kiln is a 3D design app for 3D printing. Tell your own AI app what the part has to do, watch it build in Kiln, then fix any size by hand. Real millimetres, STL, 3MF and STEP. US$15.99 once.">
+<title>Kiln CAD: AI-assisted 3D design for 3D printing</title>
+<meta name="description" content="Kiln CAD is a Windows app for designing 3D printable parts. Describe the part to the AI app you already use, watch it build in Kiln, then fix any size by hand. Real millimetres, STL, 3MF and STEP. US$15.99 once.">
 <meta name="theme-color" content="#0b1015">
 <link rel="icon" href="img/kiln-icon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://kilncad.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kiln CAD">
+<meta property="og:url" content="https://kilncad.com/">
+<meta property="og:title" content="Kiln CAD: AI-assisted 3D design for 3D printing">
+<meta property="og:description" content="Kiln CAD is a Windows app for designing 3D printable parts. Describe the part to the AI app you already use, watch it build in Kiln, then fix any size by hand. Real millimetres, STL, 3MF and STEP. US$15.99 once.">
+<meta property="og:image" content="https://kilncad.com/img/kiln-social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Kiln — describe a part, print it">
-<meta property="og:description" content="Your AI builds the part in Kiln; you fix any size by hand. Real millimetres, ready for your printer.">
-<meta property="og:image" content="img/kiln-social.png">
-<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Kiln CAD", "alternateName": "Kiln", "url": "https://kilncad.com/", "applicationCategory": "DesignApplication", "applicationSubCategory": "CAD for 3D printing", "operatingSystem": "Windows 10, Windows 11", "description": "Kiln CAD is a Windows app for designing 3D printable parts. Describe the part to the AI app you already use, watch it build in Kiln, then fix any size by hand. Real millimetres, STL, 3MF and STEP. US$15.99 once.", "image": "https://kilncad.com/img/kiln-social.png", "downloadUrl": "https://kilncad.com/download", "softwareVersion": "1.176.0", "license": "https://www.gnu.org/licenses/agpl-3.0.html", "offers": {"@type": "Offer", "price": "15.99", "priceCurrency": "USD", "url": "https://kilncad.com/buy", "availability": "https://schema.org/InStock"}, "featureList": ["Your own AI app builds parts over MCP", "Exact sizes in millimetres or inches", "Fillets, chamfers, threads, hollowing and text", "Export STL, 3MF and STEP", "Open STL, OBJ, 3MF, STEP and SVG"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I need an AI subscription?", "acceptedAnswer": {"@type": "Answer", "text": "For the AI part you need an AI app that supports MCP, such as Claude Desktop, signed in with your own account. Your AI provider decides what each plan includes, so check that yours lets you connect tools. Kiln itself never charges per design, and without an AI app you can still build everything by hand."}}, {"@type": "Question", "name": "Does it work on a Mac?", "acceptedAnswer": {"@type": "Answer", "text": "Not yet. Kiln is Windows only for now (Windows 10 or 11, 64-bit). A Mac version is planned."}}, {"@type": "Question", "name": "Do my designs get uploaded anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "Not to us. Kiln keeps your designs on your computer. When your AI app works on a design, it sends what it needs to its own provider under your account, the same as anything else you ask it. Details are in the privacy note."}}, {"@type": "Question", "name": "Is it really open source? Why pay?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, under the GNU AGPL, and anyone can read and build the source. The licence pays for the ready-to-run Windows package, the one-click AI setup, updates and support, and it keeps Kiln going."}}, {"@type": "Question", "name": "Can I get a refund?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, within 14 days of buying. See the refund policy."}}, {"@type": "Question", "name": "What can it make?", "acceptedAnswer": {"@type": "Answer", "text": "Functional parts: brackets, hooks, caps, enclosures, organisers, adapters, replacement pieces. It's a measured CAD tool, not a sculpting tool, so it's best at things that need to fit."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -25,6 +32,8 @@
       <a href="#how">How it works</a>
       <a href="#pricing">Pricing</a>
       <a href="download.html">Download</a>
+      <a href="/parts/">Free parts</a>
+      <a href="connect.html">Connect your AI</a>
       <a href="support.html">Support</a>
     </nav>
     <a class="btn btn-primary btn-small" href="/buy">Buy Kiln</a>
@@ -35,7 +44,7 @@
   <section class="hero">
     <div class="wrap">
       <div>
-        <p class="sheet-label reveal"><b>Kiln</b> 3D design for printing</p>
+        <p class="sheet-label reveal"><b>Kiln CAD</b> 3D design for printing</p>
         <h1 class="reveal d1"><span class="line">Describe it.</span> <span>Fire it.</span></h1>
         <p class="lead reveal d2">Tell your AI app what the part has to do. It builds the part right in Kiln while you watch, and you fix any size by hand. Every measurement is real millimetres, ready for your printer.</p>
         <div class="hero-actions reveal d3">
@@ -115,12 +124,12 @@
         <h2>What you get</h2>
       </div>
       <div class="parts">
-        <div class="part accent"><span class="no">Item 1</span><h3>Bring your own AI</h3><p>Kiln works with the AI app you already pay for. We never see your account, and you never pay us per design.</p></div>
+        <div class="part accent"><span class="no">Item 1</span><h3>Bring your own AI</h3><p>Kiln works with the AI app you already use. We never see your account, and you never pay us per design.</p></div>
         <div class="part"><span class="no">Item 2</span><h3>Runs on your computer</h3><p>Kiln starts from a folder on your PC and opens in your browser. Your designs stay on your computer, not on our servers.</p></div>
         <div class="part"><span class="no">Item 3</span><h3>Hand tools included</h3><p>Over 40 ready-made shapes, from gears and hinges to Gridfinity bins, plus sketches, mirroring, patterns and splitting.</p></div>
         <div class="part"><span class="no">Item 4</span><h3>Made for printers</h3><p>Lay a face flat, add support ribs and magnet pockets, make a lid or a mould, add threads for screws and caps.</p></div>
         <div class="part"><span class="no">Item 5</span><h3>Open source underneath</h3><p>Kiln is free software under the GNU AGPL. The full source code is public, so you're never locked in.</p></div>
-        <div class="part"><span class="no">Item 6</span><h3>One price, no subscription</h3><p>Pay once and keep what you bought. Updates are a free download; any future paid upgrade is optional.</p></div>
+        <div class="part"><span class="no">Item 6</span><h3>One price, no subscription</h3><p>Pay once and keep what you bought. Updates are free and Kiln installs them for you; any future paid upgrade is optional.</p></div>
       </div>
     </div>
   </section>
@@ -130,7 +139,7 @@
       <div class="section-head">
         <p class="sheet-label"><b>04</b> Works with</p>
         <h2>Any AI app that speaks MCP</h2>
-        <p>MCP is the open standard AI apps use to work with other programs. Kiln's setup connects these for you:</p>
+        <p>MCP is the open standard AI apps use to work with other programs. Kiln's setup connects Claude Desktop and Claude Code in one click, and shows the settings to paste into the others:</p>
       </div>
       <div class="chips" role="list">
         <span class="chip" role="listitem">Claude Desktop</span>
@@ -180,7 +189,7 @@
       <div class="faq">
         <details>
           <summary>Do I need an AI subscription?</summary>
-          <div><p>For the AI part, yes: Kiln uses the AI app you already have, such as Claude Desktop with your Claude plan. Kiln itself never charges per design. Without an AI app you can still build everything by hand.</p></div>
+          <div><p>For the AI part you need an AI app that supports MCP, such as Claude Desktop, signed in with your own account. Your AI provider decides what each plan includes, so check that yours lets you connect tools. Kiln itself never charges per design, and without an AI app you can still build everything by hand.</p></div>
         </details>
         <details>
           <summary>Does it work on a Mac?</summary>
@@ -224,12 +233,13 @@
         <a class="brand" href="./"><img src="img/kiln-icon.svg" alt="" width="26" height="26"><span class="wordmark">Kiln</span></a>
         <p>3D design for 3D printing, built by your own AI and finished by hand.</p>
       </div>
-      <div><h4>Product</h4><ul><li><a href="download.html">Download</a></li><li><a href="/buy">Buy</a></li><li><a href="#pricing">Pricing</a></li></ul></div>
-      <div><h4>Help</h4><ul><li><a href="support.html">Support</a></li><li><a href="refunds.html">Refunds</a></li><li><a href="privacy.html">Privacy</a></li></ul></div>
+      <div><h4>Product</h4><ul><li><a href="download.html">Download</a></li><li><a href="/parts/">Free parts</a></li><li><a href="/buy">Buy</a></li><li><a href="#pricing">Pricing</a></li></ul></div>
+      <div><h4>Help</h4><ul><li><a href="connect.html">Connect your AI</a></li><li><a href="support.html">Support</a></li><li><a href="refunds.html">Refunds</a></li><li><a href="privacy.html">Privacy</a></li></ul></div>
       <div><h4>Open source</h4><ul><li><a href="/source">Source code</a></li><li><a href="/source/releases">Release notes</a></li></ul></div>
     </div>
     <div class="foot-legal">
       <span>© 2026 Kiln. Free software under the GNU Affero General Public License 3.0.</span>
+      <span>Claude and Claude Code are trademarks of Anthropic, PBC; Codex of OpenAI; Cursor of Anysphere; Windsurf and Gemini of their owners. Kiln is independent and not affiliated with or endorsed by them.</span>
     </div>
   </div>
 </footer>

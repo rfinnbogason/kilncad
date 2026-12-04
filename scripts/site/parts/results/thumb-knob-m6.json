@@ -1,0 +1,354 @@
+{
+  "slug": "thumb-knob-m6",
+  "scene": {
+    "projectId": null,
+    "projectName": "Kiln design",
+    "notice": "MCP cleared selection",
+    "selectedIds": [],
+    "shapeCount": 1,
+    "workspace": {
+      "width": 200,
+      "depth": 200,
+      "sizePreset": "200 x 200 mm",
+      "printer": "",
+      "gridBlockPreset": "5 mm",
+      "gridBlockSize": 5,
+      "gridColor": "#7d8b99",
+      "gridMajorInterval": 5,
+      "gridMajorColor": "",
+      "background": "#eef1f4",
+      "surfaceColor": "#fbfcfd",
+      "showAxes": true,
+      "showPlateLabels": true,
+      "gridLinesGrow": true,
+      "edgeLines": false,
+      "edgeColor": "#000000",
+      "strongHoles": false,
+      "holeOpacity": 0,
+      "showShadows": true,
+      "cameraInertia": true,
+      "fastMode": false,
+      "shadeContrast": 0,
+      "softLighting": false,
+      "shadowStrength": 100,
+      "shadowSoftness": 0,
+      "lightAzimuth": 43,
+      "lightElevation": 52,
+      "sketchBackground": "#f4f6f8",
+      "sketchGridColor": "#e8742e",
+      "sketchPlateColor": "#ffffff",
+      "overhangAngle": 45,
+      "showGrid": true,
+      "clickToPlaceShapes": true,
+      "selectBeforeMove": false,
+      "frameByDirection": false,
+      "pasteCentered": false,
+      "moveAlongShapeAxes": false,
+      "showShapeWorkplaneWhileMoving": false,
+      "doubleClickOpensSketch": true,
+      "doubleClickOpensGroup": true,
+      "doubleClickCentersView": true,
+      "objectSnap": true,
+      "stlAsDownload": false,
+      "kilnAsDownload": false,
+      "confirmTabClose": false,
+      "dimensionsAlwaysVisible": true,
+      "dimensionAxisColors": false,
+      "showRotationAngles": true,
+      "showSlideArrows": true,
+      "startWithScrollbars": false,
+      "viewBarOpensOnHover": false,
+      "showStepNotices": true,
+      "viewCubeKeepsTurn": false,
+      "zoomSpeed": 5,
+      "panSpeed": 5,
+      "mouseScheme": "kiln",
+      "units": "Metric (Default)",
+      "inchFormat": "fraction",
+      "scale": "1:1 (millimeters)",
+      "accuracy": 2,
+      "historyLimit": 100,
+      "booleanTriangleLimit": 250000,
+      "customSnapGrids": [],
+      "shapeCustomizations": {}
+    },
+    "snap": "1.0 mm",
+    "shapes": [
+      {
+        "id": "grouped-manifold-cut-3b71db9d-52fd-4680-9aef-bfe0aae91dcd",
+        "name": "Knob",
+        "kind": "mesh",
+        "color": "#ff6a00",
+        "hole": false,
+        "locked": false,
+        "hidden": false,
+        "position": {
+          "x": 0,
+          "z": 0,
+          "elevation": 0
+        },
+        "dimensions": {
+          "width": 30,
+          "depth": 30,
+          "height": 12,
+          "size": 30
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "mirror": {
+          "x": false,
+          "y": false,
+          "z": false
+        },
+        "rotationPivot": null,
+        "edgeTreatments": [],
+        "groupedCount": 3,
+        "groupResize": "stretch",
+        "importedTriangles": 3980,
+        "cadDisplayEdgeCount": null,
+        "sketchPointCount": 0,
+        "sketchSegmentCount": 0,
+        "children": [
+          {
+            "id": "knurl-3305ef3d-982a-4054-a284-20b4e576a3db-group-child-63370a14-27e7-45b4-ad9d-d6dc7243c6d6",
+            "name": "Knob",
+            "kind": "knurl",
+            "color": "#7a8a99",
+            "hole": false,
+            "locked": false,
+            "hidden": false,
+            "position": {
+              "x": 0,
+              "z": 0,
+              "elevation": 0
+            },
+            "dimensions": {
+              "width": 30,
+              "depth": 30,
+              "height": 12,
+              "size": 30
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "mirror": {
+              "x": false,
+              "y": false,
+              "z": false
+            },
+            "rotationPivot": null,
+            "edgeTreatments": [],
+            "settings": {
+              "knurlPattern": "straight",
+              "knurlCount": 24,
+              "knurlDepth": 1,
+              "knurlAngle": 30,
+              "knurlChamfer": 0.5
+            },
+            "groupedCount": 0,
+            "importedTriangles": 0,
+            "cadDisplayEdgeCount": null,
+            "sketchPointCount": 0,
+            "sketchSegmentCount": 0
+          },
+          {
+            "id": "polygon-4fc4169b-0d05-4549-b9fa-e7f3f6986bd7-group-child-bcb5847b-1d04-4d9a-ad68-8a026d3985fe",
+            "name": "Hex pocket",
+            "kind": "polygon",
+            "color": "#5b5ce2",
+            "hole": true,
+            "locked": false,
+            "hidden": false,
+            "position": {
+              "x": 0,
+              "z": 0,
+              "elevation": 0
+            },
+            "dimensions": {
+              "width": 11.9,
+              "depth": 11.9,
+              "height": 4.6,
+              "size": 11.9
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "mirror": {
+              "x": false,
+              "y": false,
+              "z": false
+            },
+            "rotationPivot": null,
+            "edgeTreatments": [],
+            "settings": {
+              "sides": 6
+            },
+            "groupedCount": 0,
+            "importedTriangles": 0,
+            "cadDisplayEdgeCount": null,
+            "sketchPointCount": 0,
+            "sketchSegmentCount": 0
+          },
+          {
+            "id": "cylinder-04c386be-c997-432e-ac6b-8af72e7c2407-group-child-039d5c06-25ad-46cf-8217-8a3a9830062d",
+            "name": "Bolt hole",
+            "kind": "cylinder",
+            "color": "#d97813",
+            "hole": true,
+            "locked": false,
+            "hidden": false,
+            "position": {
+              "x": 0,
+              "z": 0,
+              "elevation": 0
+            },
+            "dimensions": {
+              "width": 6.5,
+              "depth": 6.5,
+              "height": 12,
+              "size": 6.5
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "mirror": {
+              "x": false,
+              "y": false,
+              "z": false
+            },
+            "rotationPivot": null,
+            "edgeTreatments": [],
+            "settings": {
+              "bevel": 0,
+              "segments": 1,
+              "sides": 60,
+              "sidesFollowSize": true
+            },
+            "groupedCount": 0,
+            "importedTriangles": 0,
+            "cadDisplayEdgeCount": null,
+            "sketchPointCount": 0,
+            "sketchSegmentCount": 0
+          }
+        ]
+      }
+    ],
+    "openGroup": null,
+    "openGroups": [],
+    "workplane": {
+      "onBase": true,
+      "hidden": false,
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      }
+    },
+    "attachments": [],
+    "selectionSets": []
+  },
+  "check": {
+    "scope": "design",
+    "nozzleMm": 0.4,
+    "minimumWallMm": 0.8,
+    "warnings": 1,
+    "thinWalls": {
+      "measured": true,
+      "thinnestMm": null,
+      "areaMm2": 0,
+      "places": []
+    },
+    "floating": [],
+    "smallContact": [],
+    "overhangs": {
+      "angle": 45,
+      "areaMm2": 73.06,
+      "steepestDegrees": 90,
+      "steepestOn": "Knob"
+    },
+    "openMeshes": [],
+    "pieces": [
+      {
+        "key": "piece-1",
+        "ids": [
+          "grouped-manifold-cut-3b71db9d-52fd-4680-9aef-bfe0aae91dcd"
+        ],
+        "name": "Knob",
+        "onPlate": true,
+        "floating": false,
+        "heightMm": 12,
+        "footprintMm2": 544.99
+      }
+    ],
+    "unchecked": [],
+    "joined": true,
+    "note": "Measured on the triangle meshes the slicer gets, overlapping bodies joined. A wall below minimumWallMm (two lines of the nozzle) is thin; thin places under 1 mm² and sharp edges are left out. A piece within 0.05 mm of the plate or of a piece that stands stands; smallContact: under 0.5 mm² of footprint (its cross-section 0.1 mm above the plate) per mm of height. Points: x, z (towards the front) and elevation in mm."
+  },
+  "estimate": {
+    "scope": "design",
+    "material": "pla",
+    "densityGPerCm3": 1.24,
+    "filamentDiameterMm": 1.75,
+    "volumeMm3": 7156.3,
+    "volumeCm3": 7.156,
+    "grams": 8.87,
+    "filamentMeters": 2.975,
+    "solids": 1,
+    "bodies": 1,
+    "unionFailed": 0,
+    "note": "volumeMm3, grams and filamentMeters are for a solid body, the upper bound. `estimate` is a rough guess with the walls and the infill, as the export window shows it; the slicer's own settings decide the real number.",
+    "estimate": {
+      "infillPercent": 15,
+      "walls": 2,
+      "printedVolumeMm3": 3069.7,
+      "grams": 3.81,
+      "filamentMeters": 1.276
+    }
+  },
+  "stl": {
+    "format": "stl",
+    "fileName": "Kiln design.stl",
+    "bytes": 199084,
+    "bodies": 1,
+    "triangles": 3980,
+    "mergedBodies": 0,
+    "failedMerges": 0,
+    "loosePiecesLeftOut": 0,
+    "path": "site\\parts\\thumb-knob-m6\\thumb-knob-m6.stl"
+  },
+  "threeMf": {
+    "format": "3mf",
+    "fileName": "Kiln design.3mf",
+    "bytes": 38093,
+    "bodies": 1,
+    "triangles": 3980,
+    "mergedBodies": 0,
+    "failedMerges": 0,
+    "loosePiecesLeftOut": 0,
+    "path": "site\\parts\\thumb-knob-m6\\thumb-knob-m6.3mf"
+  },
+  "project": {
+    "fileName": "Kiln design.kiln",
+    "bytes": 151200,
+    "objects": 1,
+    "historySteps": 1,
+    "historyView": false,
+    "path": "site\\parts\\thumb-knob-m6\\thumb-knob-m6.kiln",
+    "overwritten": false
+  },
+  "image": true
+}

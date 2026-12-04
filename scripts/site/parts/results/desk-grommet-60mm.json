@@ -1,0 +1,311 @@
+{
+  "slug": "desk-grommet-60mm",
+  "scene": {
+    "projectId": null,
+    "projectName": "Kiln design",
+    "notice": "MCP cleared selection",
+    "selectedIds": [],
+    "shapeCount": 1,
+    "workspace": {
+      "width": 200,
+      "depth": 200,
+      "sizePreset": "200 x 200 mm",
+      "printer": "",
+      "gridBlockPreset": "5 mm",
+      "gridBlockSize": 5,
+      "gridColor": "#7d8b99",
+      "gridMajorInterval": 5,
+      "gridMajorColor": "",
+      "background": "#eef1f4",
+      "surfaceColor": "#fbfcfd",
+      "showAxes": true,
+      "showPlateLabels": true,
+      "gridLinesGrow": true,
+      "edgeLines": false,
+      "edgeColor": "#000000",
+      "strongHoles": false,
+      "holeOpacity": 0,
+      "showShadows": true,
+      "cameraInertia": true,
+      "fastMode": false,
+      "shadeContrast": 0,
+      "softLighting": false,
+      "shadowStrength": 100,
+      "shadowSoftness": 0,
+      "lightAzimuth": 43,
+      "lightElevation": 52,
+      "sketchBackground": "#f4f6f8",
+      "sketchGridColor": "#e8742e",
+      "sketchPlateColor": "#ffffff",
+      "overhangAngle": 45,
+      "showGrid": true,
+      "clickToPlaceShapes": true,
+      "selectBeforeMove": false,
+      "frameByDirection": false,
+      "pasteCentered": false,
+      "moveAlongShapeAxes": false,
+      "showShapeWorkplaneWhileMoving": false,
+      "doubleClickOpensSketch": true,
+      "doubleClickOpensGroup": true,
+      "doubleClickCentersView": true,
+      "objectSnap": true,
+      "stlAsDownload": false,
+      "kilnAsDownload": false,
+      "confirmTabClose": false,
+      "dimensionsAlwaysVisible": true,
+      "dimensionAxisColors": false,
+      "showRotationAngles": true,
+      "showSlideArrows": true,
+      "startWithScrollbars": false,
+      "viewBarOpensOnHover": false,
+      "showStepNotices": true,
+      "viewCubeKeepsTurn": false,
+      "zoomSpeed": 5,
+      "panSpeed": 5,
+      "mouseScheme": "kiln",
+      "units": "Metric (Default)",
+      "inchFormat": "fraction",
+      "scale": "1:1 (millimeters)",
+      "accuracy": 2,
+      "historyLimit": 100,
+      "booleanTriangleLimit": 250000,
+      "customSnapGrids": [],
+      "shapeCustomizations": {}
+    },
+    "snap": "1.0 mm",
+    "shapes": [
+      {
+        "id": "group-79f92c48-1c45-48f4-b983-8dfd06a3eb29",
+        "name": "Group",
+        "kind": "mesh",
+        "color": "#ff6a00",
+        "hole": false,
+        "locked": false,
+        "hidden": false,
+        "position": {
+          "x": 0,
+          "z": 0,
+          "elevation": 0
+        },
+        "dimensions": {
+          "width": 70,
+          "depth": 70,
+          "height": 23,
+          "size": 70
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "mirror": {
+          "x": false,
+          "y": false,
+          "z": false
+        },
+        "rotationPivot": null,
+        "edgeTreatments": [],
+        "groupedCount": 2,
+        "groupResize": "stretch",
+        "importedTriangles": 0,
+        "cadDisplayEdgeCount": null,
+        "sketchPointCount": 0,
+        "sketchSegmentCount": 0,
+        "children": [
+          {
+            "id": "tube-58bc8069-fc3a-43dd-be33-2ae4b673a03c-group-child-a0f23413-b42b-4d66-9d9c-12d58f243863",
+            "name": "Rim",
+            "kind": "tube",
+            "color": "#ce7013",
+            "hole": false,
+            "locked": false,
+            "hidden": false,
+            "position": {
+              "x": 0,
+              "z": 0,
+              "elevation": 0
+            },
+            "dimensions": {
+              "width": 70,
+              "depth": 70,
+              "height": 3,
+              "size": 70
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "mirror": {
+              "x": false,
+              "y": false,
+              "z": false
+            },
+            "rotationPivot": null,
+            "edgeTreatments": [],
+            "settings": {
+              "bevel": 9,
+              "sides": 188,
+              "sidesFollowSize": true
+            },
+            "groupedCount": 0,
+            "importedTriangles": 0,
+            "cadDisplayEdgeCount": null,
+            "sketchPointCount": 0,
+            "sketchSegmentCount": 0
+          },
+          {
+            "id": "tube-48a7484f-e76d-487c-a820-5140f7e51f3c-group-child-9c3db748-6f81-472f-91ae-bd4aa6f90a48",
+            "name": "Sleeve",
+            "kind": "tube",
+            "color": "#ce7013",
+            "hole": false,
+            "locked": false,
+            "hidden": false,
+            "position": {
+              "x": 0,
+              "z": 0,
+              "elevation": 0
+            },
+            "dimensions": {
+              "width": 59.5,
+              "depth": 59.5,
+              "height": 23,
+              "size": 59.5
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "mirror": {
+              "x": false,
+              "y": false,
+              "z": false
+            },
+            "rotationPivot": null,
+            "edgeTreatments": [],
+            "settings": {
+              "bevel": 3.75,
+              "sides": 172,
+              "sidesFollowSize": true
+            },
+            "groupedCount": 0,
+            "importedTriangles": 0,
+            "cadDisplayEdgeCount": null,
+            "sketchPointCount": 0,
+            "sketchSegmentCount": 0
+          }
+        ]
+      }
+    ],
+    "openGroup": null,
+    "openGroups": [],
+    "workplane": {
+      "onBase": true,
+      "hidden": false,
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      }
+    },
+    "attachments": [],
+    "selectionSets": []
+  },
+  "check": {
+    "scope": "design",
+    "nozzleMm": 0.4,
+    "minimumWallMm": 0.8,
+    "warnings": 0,
+    "thinWalls": {
+      "measured": true,
+      "thinnestMm": null,
+      "areaMm2": 0,
+      "places": []
+    },
+    "floating": [],
+    "smallContact": [],
+    "overhangs": {
+      "angle": 45,
+      "areaMm2": 0,
+      "steepestDegrees": null,
+      "steepestOn": null
+    },
+    "openMeshes": [],
+    "pieces": [
+      {
+        "key": "piece-1",
+        "ids": [
+          "group-79f92c48-1c45-48f4-b983-8dfd06a3eb29"
+        ],
+        "name": "Group",
+        "onPlate": true,
+        "floating": false,
+        "heightMm": 23,
+        "footprintMm2": 1724.57
+      }
+    ],
+    "unchecked": [],
+    "joined": true,
+    "note": "Measured on the triangle meshes the slicer gets, overlapping bodies joined. A wall below minimumWallMm (two lines of the nozzle) is thin; thin places under 1 mm² and sharp edges are left out. A piece within 0.05 mm of the plate or of a piece that stands stands; smallContact: under 0.5 mm² of footprint (its cross-section 0.1 mm above the plate) per mm of height. Points: x, z (towards the front) and elevation in mm."
+  },
+  "estimate": {
+    "scope": "design",
+    "material": "pla",
+    "densityGPerCm3": 1.24,
+    "filamentDiameterMm": 1.75,
+    "volumeMm3": 18306.6,
+    "volumeCm3": 18.307,
+    "grams": 22.7,
+    "filamentMeters": 7.611,
+    "solids": 1,
+    "bodies": 1,
+    "unionFailed": 0,
+    "note": "volumeMm3, grams and filamentMeters are for a solid body, the upper bound. `estimate` is a rough guess with the walls and the infill, as the export window shows it; the slicer's own settings decide the real number.",
+    "estimate": {
+      "infillPercent": 15,
+      "walls": 2,
+      "printedVolumeMm3": 11031.4,
+      "grams": 13.68,
+      "filamentMeters": 4.586
+    }
+  },
+  "stl": {
+    "format": "stl",
+    "fileName": "Kiln design.stl",
+    "bytes": 249684,
+    "bodies": 1,
+    "triangles": 4992,
+    "mergedBodies": 0,
+    "failedMerges": 0,
+    "loosePiecesLeftOut": 0,
+    "path": "site\\parts\\desk-grommet-60mm\\desk-grommet-60mm.stl"
+  },
+  "threeMf": {
+    "format": "3mf",
+    "fileName": "Kiln design.3mf",
+    "bytes": 53588,
+    "bodies": 1,
+    "triangles": 4992,
+    "mergedBodies": 0,
+    "failedMerges": 0,
+    "loosePiecesLeftOut": 0,
+    "path": "site\\parts\\desk-grommet-60mm\\desk-grommet-60mm.3mf"
+  },
+  "project": {
+    "fileName": "Kiln design.kiln",
+    "bytes": 111272,
+    "objects": 1,
+    "historySteps": 1,
+    "historyView": false,
+    "path": "site\\parts\\desk-grommet-60mm\\desk-grommet-60mm.kiln",
+    "overwritten": false
+  },
+  "image": true
+}

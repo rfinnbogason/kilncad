@@ -1,6 +1,6 @@
 {
   "name": "kiln",
-  "version": "1.176.0",
+  "version": "1.177.0",
   "private": true,
   "description": "Easy 3D CAD for 3D printing. A local-first 3D editor that runs in your browser.",
   "author": {
@@ -23,6 +23,7 @@
     "export": "node scripts/build-static-export.mjs",
     "desktop": "node scripts/build-desktop.mjs",
     "release": "node scripts/release.mjs",
+    "metrics": "node scripts/marketing/metrics.mjs",
     "verify:static-worker-assets": "node scripts/verify-static-worker-assets.mjs",
     "start": "next start apps/web",
     "typecheck": "tsc -p apps/web/tsconfig.json --noEmit",

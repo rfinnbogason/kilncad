@@ -1,0 +1,687 @@
+{
+  "slug": "heat-set-insert-test-plate",
+  "scene": {
+    "projectId": null,
+    "projectName": "Kiln design",
+    "notice": "MCP cleared selection",
+    "selectedIds": [],
+    "shapeCount": 1,
+    "workspace": {
+      "width": 200,
+      "depth": 200,
+      "sizePreset": "200 x 200 mm",
+      "printer": "",
+      "gridBlockPreset": "5 mm",
+      "gridBlockSize": 5,
+      "gridColor": "#7d8b99",
+      "gridMajorInterval": 5,
+      "gridMajorColor": "",
+      "background": "#eef1f4",
+      "surfaceColor": "#fbfcfd",
+      "showAxes": true,
+      "showPlateLabels": true,
+      "gridLinesGrow": true,
+      "edgeLines": false,
+      "edgeColor": "#000000",
+      "strongHoles": false,
+      "holeOpacity": 0,
+      "showShadows": true,
+      "cameraInertia": true,
+      "fastMode": false,
+      "shadeContrast": 0,
+      "softLighting": false,
+      "shadowStrength": 100,
+      "shadowSoftness": 0,
+      "lightAzimuth": 43,
+      "lightElevation": 52,
+      "sketchBackground": "#f4f6f8",
+      "sketchGridColor": "#e8742e",
+      "sketchPlateColor": "#ffffff",
+      "overhangAngle": 45,
+      "showGrid": true,
+      "clickToPlaceShapes": true,
+      "selectBeforeMove": false,
+      "frameByDirection": false,
+      "pasteCentered": false,
+      "moveAlongShapeAxes": false,
+      "showShapeWorkplaneWhileMoving": false,
+      "doubleClickOpensSketch": true,
+      "doubleClickOpensGroup": true,
+      "doubleClickCentersView": true,
+      "objectSnap": true,
+      "stlAsDownload": false,
+      "kilnAsDownload": false,
+      "confirmTabClose": false,
+      "dimensionsAlwaysVisible": true,
+      "dimensionAxisColors": false,
+      "showRotationAngles": true,
+      "showSlideArrows": true,
+      "startWithScrollbars": false,
+      "viewBarOpensOnHover": false,
+      "showStepNotices": true,
+      "viewCubeKeepsTurn": false,
+      "zoomSpeed": 5,
+      "panSpeed": 5,
+      "mouseScheme": "kiln",
+      "units": "Metric (Default)",
+      "inchFormat": "fraction",
+      "scale": "1:1 (millimeters)",
+      "accuracy": 2,
+      "historyLimit": 100,
+      "booleanTriangleLimit": 250000,
+      "customSnapGrids": [],
+      "shapeCustomizations": {}
+    },
+    "snap": "1.0 mm",
+    "shapes": [
+      {
+        "id": "grouped-manifold-cut-5bdded54-97fc-4cad-9f4f-fadd6841cbd7",
+        "name": "Group",
+        "kind": "mesh",
+        "color": "#ff6a00",
+        "hole": false,
+        "locked": false,
+        "hidden": false,
+        "position": {
+          "x": 0,
+          "z": 0,
+          "elevation": 0
+        },
+        "dimensions": {
+          "width": 84,
+          "depth": 18,
+          "height": 12.5,
+          "size": 84
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "mirror": {
+          "x": false,
+          "y": false,
+          "z": false
+        },
+        "rotationPivot": null,
+        "edgeTreatments": [],
+        "groupedCount": 11,
+        "groupResize": "stretch",
+        "importedTriangles": 3980,
+        "cadDisplayEdgeCount": null,
+        "sketchPointCount": 0,
+        "sketchSegmentCount": 0,
+        "children": [
+          {
+            "id": "box-7fbb4fac-a817-49e8-a38a-67c29488222d-group-child-df996e1d-3bf2-44ea-a1e7-135dd80ea97c",
+            "name": "Strip",
+            "kind": "box",
+            "color": "#d41721",
+            "hole": false,
+            "locked": false,
+            "hidden": false,
+            "position": {
+              "x": 0,
+              "z": 0,
+              "elevation": 0
+            },
+            "dimensions": {
+              "width": 84,
+              "depth": 18,
+              "height": 3,
+              "size": 84
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "mirror": {
+              "x": false,
+              "y": false,
+              "z": false
+            },
+            "rotationPivot": null,
+            "edgeTreatments": [],
+            "settings": {
+              "steps": 10
+            },
+            "groupedCount": 0,
+            "importedTriangles": 0,
+            "cadDisplayEdgeCount": null,
+            "sketchPointCount": 0,
+            "sketchSegmentCount": 0
+          },
+          {
+            "id": "screwBoss-174b7427-1c8c-413f-ba0b-9bc4c56fbbf4-group-child-80714bcd-aadc-484a-a2d4-6f1588ab1914",
+            "name": "M2",
+            "kind": "screwBoss",
+            "color": "#8c7b6b",
+            "hole": false,
+            "locked": false,
+            "hidden": false,
+            "position": {
+              "x": -32,
+              "z": 0,
+              "elevation": 2.5
+            },
+            "dimensions": {
+              "width": 6,
+              "depth": 6,
+              "height": 10,
+              "size": 6
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "mirror": {
+              "x": false,
+              "y": false,
+              "z": false
+            },
+            "rotationPivot": null,
+            "edgeTreatments": [],
+            "settings": {
+              "screwBossFastener": "insert",
+              "screwBossSize": "M2"
+            },
+            "groupedCount": 0,
+            "importedTriangles": 0,
+            "cadDisplayEdgeCount": null,
+            "sketchPointCount": 0,
+            "sketchSegmentCount": 0
+          },
+          {
+            "id": "screwBoss-206b9aaa-60c3-4386-8a8a-ed64728a2f2c-group-child-3d727cf7-3e0d-47c9-bb8c-87d9609b8be4",
+            "name": "M2.5",
+            "kind": "screwBoss",
+            "color": "#8c7b6b",
+            "hole": false,
+            "locked": false,
+            "hidden": false,
+            "position": {
+              "x": -16,
+              "z": 0,
+              "elevation": 2.5
+            },
+            "dimensions": {
+              "width": 7,
+              "depth": 7,
+              "height": 10,
+              "size": 7
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "mirror": {
+              "x": false,
+              "y": false,
+              "z": false
+            },
+            "rotationPivot": null,
+            "edgeTreatments": [],
+            "settings": {
+              "screwBossFastener": "insert",
+              "screwBossSize": "M2.5"
+            },
+            "groupedCount": 0,
+            "importedTriangles": 0,
+            "cadDisplayEdgeCount": null,
+            "sketchPointCount": 0,
+            "sketchSegmentCount": 0
+          },
+          {
+            "id": "screwBoss-dd2326e9-e60e-430e-b4fe-daa1bc590292-group-child-70cce5d1-b544-4019-a912-7eb3ff7bab69",
+            "name": "M3",
+            "kind": "screwBoss",
+            "color": "#8c7b6b",
+            "hole": false,
+            "locked": false,
+            "hidden": false,
+            "position": {
+              "x": 0,
+              "z": 0,
+              "elevation": 2.5
+            },
+            "dimensions": {
+              "width": 8,
+              "depth": 8,
+              "height": 10,
+              "size": 8
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "mirror": {
+              "x": false,
+              "y": false,
+              "z": false
+            },
+            "rotationPivot": null,
+            "edgeTreatments": [],
+            "settings": {
+              "screwBossFastener": "insert",
+              "screwBossSize": "M3"
+            },
+            "groupedCount": 0,
+            "importedTriangles": 0,
+            "cadDisplayEdgeCount": null,
+            "sketchPointCount": 0,
+            "sketchSegmentCount": 0
+          },
+          {
+            "id": "screwBoss-4a83fcf9-79c8-4949-a3aa-328a09e214f3-group-child-b78f089b-933f-43f9-969a-b45ad1c5bc80",
+            "name": "M4",
+            "kind": "screwBoss",
+            "color": "#8c7b6b",
+            "hole": false,
+            "locked": false,
+            "hidden": false,
+            "position": {
+              "x": 16,
+              "z": 0,
+              "elevation": 2.5
+            },
+            "dimensions": {
+              "width": 10.5,
+              "depth": 10.5,
+              "height": 10,
+              "size": 10.5
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "mirror": {
+              "x": false,
+              "y": false,
+              "z": false
+            },
+            "rotationPivot": null,
+            "edgeTreatments": [],
+            "settings": {
+              "screwBossFastener": "insert",
+              "screwBossSize": "M4"
+            },
+            "groupedCount": 0,
+            "importedTriangles": 0,
+            "cadDisplayEdgeCount": null,
+            "sketchPointCount": 0,
+            "sketchSegmentCount": 0
+          },
+          {
+            "id": "screwBoss-46337022-727a-4940-9927-5a70c640a0c2-group-child-90198a84-e372-4a0e-8921-5dfa411bd791",
+            "name": "M5",
+            "kind": "screwBoss",
+            "color": "#8c7b6b",
+            "hole": false,
+            "locked": false,
+            "hidden": false,
+            "position": {
+              "x": 32,
+              "z": 0,
+              "elevation": 2.5
+            },
+            "dimensions": {
+              "width": 12.5,
+              "depth": 12.5,
+              "height": 10,
+              "size": 12.5
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "mirror": {
+              "x": false,
+              "y": false,
+              "z": false
+            },
+            "rotationPivot": null,
+            "edgeTreatments": [],
+            "settings": {
+              "screwBossFastener": "insert",
+              "screwBossSize": "M5"
+            },
+            "groupedCount": 0,
+            "importedTriangles": 0,
+            "cadDisplayEdgeCount": null,
+            "sketchPointCount": 0,
+            "sketchSegmentCount": 0
+          },
+          {
+            "id": "cylinder-e793eb77-db7f-4d3d-929c-9505c5b58f18-group-child-fdec9f3f-5863-4652-a63f-2c042a74fe17",
+            "name": "Push-out hole M2",
+            "kind": "cylinder",
+            "color": "#d97813",
+            "hole": true,
+            "locked": false,
+            "hidden": false,
+            "position": {
+              "x": -32,
+              "z": 0,
+              "elevation": -0.5
+            },
+            "dimensions": {
+              "width": 2.5,
+              "depth": 2.5,
+              "height": 4,
+              "size": 2.5
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "mirror": {
+              "x": false,
+              "y": false,
+              "z": false
+            },
+            "rotationPivot": null,
+            "edgeTreatments": [],
+            "settings": {
+              "bevel": 0,
+              "segments": 1,
+              "sides": 36,
+              "sidesFollowSize": true
+            },
+            "groupedCount": 0,
+            "importedTriangles": 0,
+            "cadDisplayEdgeCount": null,
+            "sketchPointCount": 0,
+            "sketchSegmentCount": 0
+          },
+          {
+            "id": "cylinder-756d8285-0dda-4d88-8f48-ec5f38b2222f-group-child-5f951deb-388f-4598-9760-ae2bb7d2d0c5",
+            "name": "Push-out hole M2.5",
+            "kind": "cylinder",
+            "color": "#d97813",
+            "hole": true,
+            "locked": false,
+            "hidden": false,
+            "position": {
+              "x": -16,
+              "z": 0,
+              "elevation": -0.5
+            },
+            "dimensions": {
+              "width": 2.5,
+              "depth": 2.5,
+              "height": 4,
+              "size": 2.5
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "mirror": {
+              "x": false,
+              "y": false,
+              "z": false
+            },
+            "rotationPivot": null,
+            "edgeTreatments": [],
+            "settings": {
+              "bevel": 0,
+              "segments": 1,
+              "sides": 36,
+              "sidesFollowSize": true
+            },
+            "groupedCount": 0,
+            "importedTriangles": 0,
+            "cadDisplayEdgeCount": null,
+            "sketchPointCount": 0,
+            "sketchSegmentCount": 0
+          },
+          {
+            "id": "cylinder-32d34403-dbfb-4992-9bf9-f46e213e6531-group-child-d4eab493-418b-4748-914d-4bb8827f1870",
+            "name": "Push-out hole M3",
+            "kind": "cylinder",
+            "color": "#d97813",
+            "hole": true,
+            "locked": false,
+            "hidden": false,
+            "position": {
+              "x": 0,
+              "z": 0,
+              "elevation": -0.5
+            },
+            "dimensions": {
+              "width": 2.5,
+              "depth": 2.5,
+              "height": 4,
+              "size": 2.5
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "mirror": {
+              "x": false,
+              "y": false,
+              "z": false
+            },
+            "rotationPivot": null,
+            "edgeTreatments": [],
+            "settings": {
+              "bevel": 0,
+              "segments": 1,
+              "sides": 36,
+              "sidesFollowSize": true
+            },
+            "groupedCount": 0,
+            "importedTriangles": 0,
+            "cadDisplayEdgeCount": null,
+            "sketchPointCount": 0,
+            "sketchSegmentCount": 0
+          },
+          {
+            "id": "cylinder-4c543cd8-236a-468b-a24a-b604a19964ac-group-child-2f25b3b5-f466-47b2-9f9f-61bcac80aa28",
+            "name": "Push-out hole M4",
+            "kind": "cylinder",
+            "color": "#d97813",
+            "hole": true,
+            "locked": false,
+            "hidden": false,
+            "position": {
+              "x": 16,
+              "z": 0,
+              "elevation": -0.5
+            },
+            "dimensions": {
+              "width": 2.5,
+              "depth": 2.5,
+              "height": 4,
+              "size": 2.5
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "mirror": {
+              "x": false,
+              "y": false,
+              "z": false
+            },
+            "rotationPivot": null,
+            "edgeTreatments": [],
+            "settings": {
+              "bevel": 0,
+              "segments": 1,
+              "sides": 36,
+              "sidesFollowSize": true
+            },
+            "groupedCount": 0,
+            "importedTriangles": 0,
+            "cadDisplayEdgeCount": null,
+            "sketchPointCount": 0,
+            "sketchSegmentCount": 0
+          },
+          {
+            "id": "cylinder-2b96e9ff-7fb4-458d-ada0-c45ae6aa7648-group-child-14426b5b-bf77-47c4-a117-f3ee99d6a4f9",
+            "name": "Push-out hole M5",
+            "kind": "cylinder",
+            "color": "#d97813",
+            "hole": true,
+            "locked": false,
+            "hidden": false,
+            "position": {
+              "x": 32,
+              "z": 0,
+              "elevation": -0.5
+            },
+            "dimensions": {
+              "width": 2.5,
+              "depth": 2.5,
+              "height": 4,
+              "size": 2.5
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "mirror": {
+              "x": false,
+              "y": false,
+              "z": false
+            },
+            "rotationPivot": null,
+            "edgeTreatments": [],
+            "settings": {
+              "bevel": 0,
+              "segments": 1,
+              "sides": 36,
+              "sidesFollowSize": true
+            },
+            "groupedCount": 0,
+            "importedTriangles": 0,
+            "cadDisplayEdgeCount": null,
+            "sketchPointCount": 0,
+            "sketchSegmentCount": 0
+          }
+        ]
+      }
+    ],
+    "openGroup": null,
+    "openGroups": [],
+    "workplane": {
+      "onBase": true,
+      "hidden": false,
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      }
+    },
+    "attachments": [],
+    "selectionSets": []
+  },
+  "check": {
+    "scope": "design",
+    "nozzleMm": 0.4,
+    "minimumWallMm": 0.8,
+    "warnings": 1,
+    "thinWalls": {
+      "measured": true,
+      "thinnestMm": null,
+      "areaMm2": 0,
+      "places": []
+    },
+    "floating": [],
+    "smallContact": [],
+    "overhangs": {
+      "angle": 45,
+      "areaMm2": 14.74,
+      "steepestDegrees": 90,
+      "steepestOn": "Group"
+    },
+    "openMeshes": [],
+    "pieces": [
+      {
+        "key": "piece-1",
+        "ids": [
+          "grouped-manifold-cut-5bdded54-97fc-4cad-9f4f-fadd6841cbd7"
+        ],
+        "name": "Group",
+        "onPlate": true,
+        "floating": false,
+        "heightMm": 12.5,
+        "footprintMm2": 1487.43
+      }
+    ],
+    "unchecked": [],
+    "joined": true,
+    "note": "Measured on the triangle meshes the slicer gets, overlapping bodies joined. A wall below minimumWallMm (two lines of the nozzle) is thin; thin places under 1 mm² and sharp edges are left out. A piece within 0.05 mm of the plate or of a piece that stands stands; smallContact: under 0.5 mm² of footprint (its cross-section 0.1 mm above the plate) per mm of height. Points: x, z (towards the front) and elevation in mm."
+  },
+  "estimate": {
+    "scope": "design",
+    "material": "pla",
+    "densityGPerCm3": 1.24,
+    "filamentDiameterMm": 1.75,
+    "volumeMm3": 6648.6,
+    "volumeCm3": 6.649,
+    "grams": 8.24,
+    "filamentMeters": 2.764,
+    "solids": 1,
+    "bodies": 1,
+    "unionFailed": 0,
+    "note": "volumeMm3, grams and filamentMeters are for a solid body, the upper bound. `estimate` is a rough guess with the walls and the infill, as the export window shows it; the slicer's own settings decide the real number.",
+    "estimate": {
+      "infillPercent": 15,
+      "walls": 2,
+      "printedVolumeMm3": 4976.4,
+      "grams": 6.17,
+      "filamentMeters": 2.069
+    }
+  },
+  "stl": {
+    "format": "stl",
+    "fileName": "Kiln design.stl",
+    "bytes": 199084,
+    "bodies": 1,
+    "triangles": 3980,
+    "mergedBodies": 0,
+    "failedMerges": 0,
+    "loosePiecesLeftOut": 0,
+    "path": "site\\parts\\heat-set-insert-test-plate\\heat-set-insert-test-plate.stl"
+  },
+  "threeMf": {
+    "format": "3mf",
+    "fileName": "Kiln design.3mf",
+    "bytes": 39950,
+    "bodies": 1,
+    "triangles": 3980,
+    "mergedBodies": 0,
+    "failedMerges": 0,
+    "loosePiecesLeftOut": 0,
+    "path": "site\\parts\\heat-set-insert-test-plate\\heat-set-insert-test-plate.3mf"
+  },
+  "project": {
+    "fileName": "Kiln design.kiln",
+    "bytes": 160743,
+    "objects": 1,
+    "historySteps": 1,
+    "historyView": false,
+    "path": "site\\parts\\heat-set-insert-test-plate\\heat-set-insert-test-plate.kiln",
+    "overwritten": false
+  },
+  "image": true
+}

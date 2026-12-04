@@ -1,0 +1,684 @@
+{
+  "slug": "cable-organizer-5-slots",
+  "scene": {
+    "projectId": null,
+    "projectName": "Kiln design",
+    "notice": "MCP cleared selection",
+    "selectedIds": [],
+    "shapeCount": 1,
+    "workspace": {
+      "width": 200,
+      "depth": 200,
+      "sizePreset": "200 x 200 mm",
+      "printer": "",
+      "gridBlockPreset": "5 mm",
+      "gridBlockSize": 5,
+      "gridColor": "#7d8b99",
+      "gridMajorInterval": 5,
+      "gridMajorColor": "",
+      "background": "#eef1f4",
+      "surfaceColor": "#fbfcfd",
+      "showAxes": true,
+      "showPlateLabels": true,
+      "gridLinesGrow": true,
+      "edgeLines": false,
+      "edgeColor": "#000000",
+      "strongHoles": false,
+      "holeOpacity": 0,
+      "showShadows": true,
+      "cameraInertia": true,
+      "fastMode": false,
+      "shadeContrast": 0,
+      "softLighting": false,
+      "shadowStrength": 100,
+      "shadowSoftness": 0,
+      "lightAzimuth": 43,
+      "lightElevation": 52,
+      "sketchBackground": "#f4f6f8",
+      "sketchGridColor": "#e8742e",
+      "sketchPlateColor": "#ffffff",
+      "overhangAngle": 45,
+      "showGrid": true,
+      "clickToPlaceShapes": true,
+      "selectBeforeMove": false,
+      "frameByDirection": false,
+      "pasteCentered": false,
+      "moveAlongShapeAxes": false,
+      "showShapeWorkplaneWhileMoving": false,
+      "doubleClickOpensSketch": true,
+      "doubleClickOpensGroup": true,
+      "doubleClickCentersView": true,
+      "objectSnap": true,
+      "stlAsDownload": false,
+      "kilnAsDownload": false,
+      "confirmTabClose": false,
+      "dimensionsAlwaysVisible": true,
+      "dimensionAxisColors": false,
+      "showRotationAngles": true,
+      "showSlideArrows": true,
+      "startWithScrollbars": false,
+      "viewBarOpensOnHover": false,
+      "showStepNotices": true,
+      "viewCubeKeepsTurn": false,
+      "zoomSpeed": 5,
+      "panSpeed": 5,
+      "mouseScheme": "kiln",
+      "units": "Metric (Default)",
+      "inchFormat": "fraction",
+      "scale": "1:1 (millimeters)",
+      "accuracy": 2,
+      "historyLimit": 100,
+      "booleanTriangleLimit": 250000,
+      "customSnapGrids": [],
+      "shapeCustomizations": {}
+    },
+    "snap": "1.0 mm",
+    "shapes": [
+      {
+        "id": "grouped-manifold-cut-7c4d7404-cafe-44e6-ae32-246b77a8c15a",
+        "name": "Body",
+        "kind": "mesh",
+        "color": "#ff6a00",
+        "hole": false,
+        "locked": false,
+        "hidden": false,
+        "position": {
+          "x": 0,
+          "z": 0,
+          "elevation": 0
+        },
+        "dimensions": {
+          "width": 70,
+          "depth": 20,
+          "height": 14,
+          "size": 70
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "mirror": {
+          "x": false,
+          "y": false,
+          "z": false
+        },
+        "rotationPivot": null,
+        "edgeTreatments": [],
+        "groupedCount": 11,
+        "groupResize": "stretch",
+        "importedTriangles": 820,
+        "cadDisplayEdgeCount": null,
+        "sketchPointCount": 0,
+        "sketchSegmentCount": 0,
+        "children": [
+          {
+            "id": "roundedBox-e66cecc6-59b1-40e1-9fab-6b56e15d89e7-group-child-fe37691b-b02c-4dd2-b7a9-3ce20a6391dd",
+            "name": "Body",
+            "kind": "roundedBox",
+            "color": "#e74c3c",
+            "hole": false,
+            "locked": false,
+            "hidden": false,
+            "position": {
+              "x": 0,
+              "z": 0,
+              "elevation": 0
+            },
+            "dimensions": {
+              "width": 70,
+              "depth": 20,
+              "height": 14,
+              "size": 70
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "mirror": {
+              "x": false,
+              "y": false,
+              "z": false
+            },
+            "rotationPivot": null,
+            "edgeTreatments": [],
+            "settings": {
+              "cornerFillet": 5,
+              "topBottomFillet": 0,
+              "roundedBoxQuality": 8
+            },
+            "groupedCount": 0,
+            "importedTriangles": 0,
+            "cadDisplayEdgeCount": null,
+            "sketchPointCount": 0,
+            "sketchSegmentCount": 0
+          },
+          {
+            "id": "cylinder-e7e3ba74-6bdc-49d8-bd07-3e2072b318a5-group-child-d1915d39-7c8e-4d74-ba15-5b02d2f580fd",
+            "name": "Hole 1",
+            "kind": "cylinder",
+            "color": "#d97813",
+            "hole": true,
+            "locked": false,
+            "hidden": false,
+            "position": {
+              "x": -24,
+              "z": 0,
+              "elevation": 3.7
+            },
+            "dimensions": {
+              "width": 6.6,
+              "depth": 6.6,
+              "height": 20,
+              "size": 6.6
+            },
+            "rotation": {
+              "x": 90,
+              "y": 0,
+              "z": 0
+            },
+            "mirror": {
+              "x": false,
+              "y": false,
+              "z": false
+            },
+            "rotationPivot": null,
+            "edgeTreatments": [],
+            "settings": {
+              "bevel": 0,
+              "segments": 1,
+              "sides": 60,
+              "sidesFollowSize": true
+            },
+            "groupedCount": 0,
+            "importedTriangles": 0,
+            "cadDisplayEdgeCount": null,
+            "sketchPointCount": 0,
+            "sketchSegmentCount": 0
+          },
+          {
+            "id": "cylinder-6f5d29b0-d613-4c3e-9d99-ba7bea71f919-group-child-3f2b076f-c275-491b-b269-8dcfbc7608fa",
+            "name": "Hole 2",
+            "kind": "cylinder",
+            "color": "#d97813",
+            "hole": true,
+            "locked": false,
+            "hidden": false,
+            "position": {
+              "x": -12,
+              "z": 0,
+              "elevation": 3.7
+            },
+            "dimensions": {
+              "width": 6.6,
+              "depth": 6.6,
+              "height": 20,
+              "size": 6.6
+            },
+            "rotation": {
+              "x": 90,
+              "y": 0,
+              "z": 0
+            },
+            "mirror": {
+              "x": false,
+              "y": false,
+              "z": false
+            },
+            "rotationPivot": null,
+            "edgeTreatments": [],
+            "settings": {
+              "bevel": 0,
+              "segments": 1,
+              "sides": 60,
+              "sidesFollowSize": true
+            },
+            "groupedCount": 0,
+            "importedTriangles": 0,
+            "cadDisplayEdgeCount": null,
+            "sketchPointCount": 0,
+            "sketchSegmentCount": 0
+          },
+          {
+            "id": "cylinder-f512b3b5-668b-4623-bded-338623d01d10-group-child-ee150d36-0798-4977-a908-35859e514311",
+            "name": "Hole 3",
+            "kind": "cylinder",
+            "color": "#d97813",
+            "hole": true,
+            "locked": false,
+            "hidden": false,
+            "position": {
+              "x": 0,
+              "z": 0,
+              "elevation": 3.7
+            },
+            "dimensions": {
+              "width": 6.6,
+              "depth": 6.6,
+              "height": 20,
+              "size": 6.6
+            },
+            "rotation": {
+              "x": 90,
+              "y": 0,
+              "z": 0
+            },
+            "mirror": {
+              "x": false,
+              "y": false,
+              "z": false
+            },
+            "rotationPivot": null,
+            "edgeTreatments": [],
+            "settings": {
+              "bevel": 0,
+              "segments": 1,
+              "sides": 60,
+              "sidesFollowSize": true
+            },
+            "groupedCount": 0,
+            "importedTriangles": 0,
+            "cadDisplayEdgeCount": null,
+            "sketchPointCount": 0,
+            "sketchSegmentCount": 0
+          },
+          {
+            "id": "cylinder-86caca5d-4f2c-432d-bbd5-5de5b9091dc0-group-child-c54cf9d9-ef34-4bc8-b907-c059a9dabcb2",
+            "name": "Hole 4",
+            "kind": "cylinder",
+            "color": "#d97813",
+            "hole": true,
+            "locked": false,
+            "hidden": false,
+            "position": {
+              "x": 12,
+              "z": 0,
+              "elevation": 3.7
+            },
+            "dimensions": {
+              "width": 6.6,
+              "depth": 6.6,
+              "height": 20,
+              "size": 6.6
+            },
+            "rotation": {
+              "x": 90,
+              "y": 0,
+              "z": 0
+            },
+            "mirror": {
+              "x": false,
+              "y": false,
+              "z": false
+            },
+            "rotationPivot": null,
+            "edgeTreatments": [],
+            "settings": {
+              "bevel": 0,
+              "segments": 1,
+              "sides": 60,
+              "sidesFollowSize": true
+            },
+            "groupedCount": 0,
+            "importedTriangles": 0,
+            "cadDisplayEdgeCount": null,
+            "sketchPointCount": 0,
+            "sketchSegmentCount": 0
+          },
+          {
+            "id": "cylinder-a634431a-85cf-4c44-b67b-35147db6f08d-group-child-9e8187b5-db50-467b-a72c-aab4ce79bc4c",
+            "name": "Hole 5",
+            "kind": "cylinder",
+            "color": "#d97813",
+            "hole": true,
+            "locked": false,
+            "hidden": false,
+            "position": {
+              "x": 24,
+              "z": 0,
+              "elevation": 3.7
+            },
+            "dimensions": {
+              "width": 6.6,
+              "depth": 6.6,
+              "height": 20,
+              "size": 6.6
+            },
+            "rotation": {
+              "x": 90,
+              "y": 0,
+              "z": 0
+            },
+            "mirror": {
+              "x": false,
+              "y": false,
+              "z": false
+            },
+            "rotationPivot": null,
+            "edgeTreatments": [],
+            "settings": {
+              "bevel": 0,
+              "segments": 1,
+              "sides": 60,
+              "sidesFollowSize": true
+            },
+            "groupedCount": 0,
+            "importedTriangles": 0,
+            "cadDisplayEdgeCount": null,
+            "sketchPointCount": 0,
+            "sketchSegmentCount": 0
+          },
+          {
+            "id": "box-7bed86b6-82a2-4f7b-a9a4-ab91b427882f-group-child-2a723191-4ba3-415d-a70e-bfce1e53058b",
+            "name": "Slot 1",
+            "kind": "box",
+            "color": "#d41721",
+            "hole": true,
+            "locked": false,
+            "hidden": false,
+            "position": {
+              "x": -24,
+              "z": 0,
+              "elevation": 7
+            },
+            "dimensions": {
+              "width": 4.5,
+              "depth": 20,
+              "height": 8,
+              "size": 20
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "mirror": {
+              "x": false,
+              "y": false,
+              "z": false
+            },
+            "rotationPivot": null,
+            "edgeTreatments": [],
+            "settings": {
+              "steps": 10
+            },
+            "groupedCount": 0,
+            "importedTriangles": 0,
+            "cadDisplayEdgeCount": null,
+            "sketchPointCount": 0,
+            "sketchSegmentCount": 0
+          },
+          {
+            "id": "box-24fc86cc-5433-4a69-8259-e3aac2d99125-group-child-b89e1edc-898b-4b28-9e31-564a72bfafc6",
+            "name": "Slot 2",
+            "kind": "box",
+            "color": "#d41721",
+            "hole": true,
+            "locked": false,
+            "hidden": false,
+            "position": {
+              "x": -12,
+              "z": 0,
+              "elevation": 7
+            },
+            "dimensions": {
+              "width": 4.5,
+              "depth": 20,
+              "height": 8,
+              "size": 20
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "mirror": {
+              "x": false,
+              "y": false,
+              "z": false
+            },
+            "rotationPivot": null,
+            "edgeTreatments": [],
+            "settings": {
+              "steps": 10
+            },
+            "groupedCount": 0,
+            "importedTriangles": 0,
+            "cadDisplayEdgeCount": null,
+            "sketchPointCount": 0,
+            "sketchSegmentCount": 0
+          },
+          {
+            "id": "box-a141e904-052a-4f77-9de5-a82bd262d8d3-group-child-2cba152d-334a-44b1-9899-629b1019c1f9",
+            "name": "Slot 3",
+            "kind": "box",
+            "color": "#d41721",
+            "hole": true,
+            "locked": false,
+            "hidden": false,
+            "position": {
+              "x": 0,
+              "z": 0,
+              "elevation": 7
+            },
+            "dimensions": {
+              "width": 4.5,
+              "depth": 20,
+              "height": 8,
+              "size": 20
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "mirror": {
+              "x": false,
+              "y": false,
+              "z": false
+            },
+            "rotationPivot": null,
+            "edgeTreatments": [],
+            "settings": {
+              "steps": 10
+            },
+            "groupedCount": 0,
+            "importedTriangles": 0,
+            "cadDisplayEdgeCount": null,
+            "sketchPointCount": 0,
+            "sketchSegmentCount": 0
+          },
+          {
+            "id": "box-193a39ab-dbb3-414f-81c5-c7bf6ec97a62-group-child-541635f7-6fc3-4f3a-aa53-01af95ddbe98",
+            "name": "Slot 4",
+            "kind": "box",
+            "color": "#d41721",
+            "hole": true,
+            "locked": false,
+            "hidden": false,
+            "position": {
+              "x": 12,
+              "z": 0,
+              "elevation": 7
+            },
+            "dimensions": {
+              "width": 4.5,
+              "depth": 20,
+              "height": 8,
+              "size": 20
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "mirror": {
+              "x": false,
+              "y": false,
+              "z": false
+            },
+            "rotationPivot": null,
+            "edgeTreatments": [],
+            "settings": {
+              "steps": 10
+            },
+            "groupedCount": 0,
+            "importedTriangles": 0,
+            "cadDisplayEdgeCount": null,
+            "sketchPointCount": 0,
+            "sketchSegmentCount": 0
+          },
+          {
+            "id": "box-fcb23b19-af37-471a-b1cd-61ea4bd65518-group-child-26c542e5-8f25-4b0b-bcd5-a0b8710549b9",
+            "name": "Slot 5",
+            "kind": "box",
+            "color": "#d41721",
+            "hole": true,
+            "locked": false,
+            "hidden": false,
+            "position": {
+              "x": 24,
+              "z": 0,
+              "elevation": 7
+            },
+            "dimensions": {
+              "width": 4.5,
+              "depth": 20,
+              "height": 8,
+              "size": 20
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "mirror": {
+              "x": false,
+              "y": false,
+              "z": false
+            },
+            "rotationPivot": null,
+            "edgeTreatments": [],
+            "settings": {
+              "steps": 10
+            },
+            "groupedCount": 0,
+            "importedTriangles": 0,
+            "cadDisplayEdgeCount": null,
+            "sketchPointCount": 0,
+            "sketchSegmentCount": 0
+          }
+        ]
+      }
+    ],
+    "openGroup": null,
+    "openGroups": [],
+    "workplane": {
+      "onBase": true,
+      "hidden": false,
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      }
+    },
+    "attachments": [],
+    "selectionSets": []
+  },
+  "check": {
+    "scope": "design",
+    "nozzleMm": 0.4,
+    "minimumWallMm": 0.8,
+    "warnings": 0,
+    "thinWalls": {
+      "measured": true,
+      "thinnestMm": null,
+      "areaMm2": 0,
+      "places": []
+    },
+    "floating": [],
+    "smallContact": [],
+    "overhangs": {
+      "angle": 45,
+      "areaMm2": 0,
+      "steepestDegrees": 5.6,
+      "steepestOn": "Body"
+    },
+    "openMeshes": [],
+    "pieces": [
+      {
+        "key": "piece-1",
+        "ids": [
+          "grouped-manifold-cut-7c4d7404-cafe-44e6-ae32-246b77a8c15a"
+        ],
+        "name": "Body",
+        "onPlate": true,
+        "floating": false,
+        "heightMm": 14,
+        "footprintMm2": 1378.04
+      }
+    ],
+    "unchecked": [],
+    "joined": true,
+    "note": "Measured on the triangle meshes the slicer gets, overlapping bodies joined. A wall below minimumWallMm (two lines of the nozzle) is thin; thin places under 1 mm² and sharp edges are left out. A piece within 0.05 mm of the plate or of a piece that stands stands; smallContact: under 0.5 mm² of footprint (its cross-section 0.1 mm above the plate) per mm of height. Points: x, z (towards the front) and elevation in mm."
+  },
+  "estimate": {
+    "scope": "design",
+    "material": "pla",
+    "densityGPerCm3": 1.24,
+    "filamentDiameterMm": 1.75,
+    "volumeMm3": 15728.2,
+    "volumeCm3": 15.728,
+    "grams": 19.5,
+    "filamentMeters": 6.539,
+    "solids": 1,
+    "bodies": 1,
+    "unionFailed": 0,
+    "note": "volumeMm3, grams and filamentMeters are for a solid body, the upper bound. `estimate` is a rough guess with the walls and the infill, as the export window shows it; the slicer's own settings decide the real number.",
+    "estimate": {
+      "infillPercent": 15,
+      "walls": 2,
+      "printedVolumeMm3": 6679.6,
+      "grams": 8.28,
+      "filamentMeters": 2.777
+    }
+  },
+  "stl": {
+    "format": "stl",
+    "fileName": "Kiln design.stl",
+    "bytes": 41084,
+    "bodies": 1,
+    "triangles": 820,
+    "mergedBodies": 0,
+    "failedMerges": 0,
+    "loosePiecesLeftOut": 0,
+    "path": "site\\parts\\cable-organizer-5-slots\\cable-organizer-5-slots.stl"
+  },
+  "threeMf": {
+    "format": "3mf",
+    "fileName": "Kiln design.3mf",
+    "bytes": 8668,
+    "bodies": 1,
+    "triangles": 820,
+    "mergedBodies": 0,
+    "failedMerges": 0,
+    "loosePiecesLeftOut": 0,
+    "path": "site\\parts\\cable-organizer-5-slots\\cable-organizer-5-slots.3mf"
+  },
+  "project": {
+    "fileName": "Kiln design.kiln",
+    "bytes": 128008,
+    "objects": 1,
+    "historySteps": 1,
+    "historyView": false,
+    "path": "site\\parts\\cable-organizer-5-slots\\cable-organizer-5-slots.kiln",
+    "overwritten": false
+  },
+  "image": true
+}

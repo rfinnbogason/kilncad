@@ -1,0 +1,6 @@
+# kilncad.com: everything here is public. Search engines and AI answer tools are welcome to read it.
+Content-Signal: search=yes, ai-input=yes
+User-agent: *
+Allow: /
+
+Sitemap: https://kilncad.com/sitemap.xml

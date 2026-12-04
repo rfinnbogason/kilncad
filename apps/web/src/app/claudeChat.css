@@ -745,3 +745,179 @@ pre.kiln-setup-code {
   gap: 10px;
   justify-items: start;
 }
+
+/* Claude Desktop's three steps in the setup: add, restart, chat there. */
+.kiln-setup-numbered {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+  counter-reset: kiln-step;
+}
+.kiln-setup-numbered > li {
+  counter-increment: kiln-step;
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  gap: 10px;
+  opacity: 0.55;
+}
+.kiln-setup-numbered > li.current,
+.kiln-setup-numbered > li.done {
+  opacity: 1;
+}
+.kiln-setup-numbered > li::before {
+  content: counter(kiln-step);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted-strong);
+}
+.kiln-setup-numbered > li.current::before {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: #fff;
+}
+.kiln-setup-numbered > li.done::before {
+  content: "✓";
+  border-color: #2f9e5b;
+  background: #2f9e5b;
+  color: #fff;
+}
+.kiln-setup-numbered > li > div {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.kiln-setup-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.kiln-setup-waiting {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--primary) !important;
+}
+
+/* The AI button in the editor (AiStatusButton): where the chat launcher sits, or beside it where the chat exists. */
+.ai-status {
+  position: fixed;
+  right: 16px;
+  bottom: 56px;
+  z-index: 150;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+.ai-status.beside-chat {
+  right: 132px;
+}
+.ai-status-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--panel, var(--tile));
+  color: var(--text, inherit);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+}
+.ai-status-button:hover,
+.ai-status-button:focus-visible {
+  border-color: var(--primary);
+}
+.ai-status-button.restart,
+.ai-status-button.connect {
+  border-color: var(--primary);
+}
+.ai-status-light {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #8a96a3;
+}
+.ai-status-button.live .ai-status-light {
+  background: #2fbf6b;
+  box-shadow: 0 0 0 3px rgba(47, 191, 107, 0.25);
+}
+.ai-status-button.restart .ai-status-light {
+  background: #f2a33a;
+}
+.ai-status-panel {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  right: 0;
+  width: min(360px, calc(100vw - 32px));
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--panel, var(--tile));
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  line-height: 1.45;
+}
+.ai-status-panel p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted-strong);
+}
+.ai-status-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  border: 0;
+  background: none;
+  color: var(--muted-strong);
+  cursor: pointer;
+}
+.ai-status-prompt {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: start;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--tile);
+  border: 1px solid var(--border);
+}
+.ai-status-prompt code {
+  font-size: 12px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.ai-status-prompt button,
+.ai-status-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ai-status-action {
+  justify-self: start;
+  border-color: var(--primary);
+  background: var(--primary);
+  color: #fff;
+  font-size: 13px;
+  padding: 7px 12px;
+}

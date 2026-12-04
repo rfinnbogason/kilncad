@@ -1,0 +1,22 @@
+// A copy of the deploy settings (the live one is kept outside the repository, with real paths and the account id).
+// Publishes Kiln's website to kilncad.com on Cloudflare: the site folder of the private Kiln repository as static
+// assets, behind site-worker/worker.mjs (cookieless counting and campaign tags, see site-worker/tracking.mjs).
+// Kept outside the repository: Wrangler run inside it tries to set the Next.js app up as a Worker.
+{
+  "name": "kiln-site",
+  "main": "<path to the Kiln repository>/site-worker/worker.mjs",
+  "compatibility_date": "2026-11-01",
+  "account_id": "<your Cloudflare account id>",
+  "assets": {
+    "directory": "<path to the Kiln repository>/site",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  },
+  "analytics_engine_datasets": [{ "binding": "EVENTS", "dataset": "kiln_site" }],
+  "routes": [
+    { "pattern": "kilncad.com", "custom_domain": true },
+    { "pattern": "www.kilncad.com", "custom_domain": true }
+  ]
+}

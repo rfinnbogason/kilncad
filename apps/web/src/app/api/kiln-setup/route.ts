@@ -5,6 +5,7 @@ import {
   claudeCodeVersion,
   claudeDesktopState,
   mcpConfigSnippet,
+  openClaudeDesktop,
 } from "@/lib/kilnAiConnect";
 import { activateLicence, aiUnlocked, deactivateLicence, LICENCE_NEEDED, licenceStatus } from "@/lib/kilnLicence";
 import { runsOnThisComputer } from "@/lib/kilnLocalApp";
@@ -55,7 +56,7 @@ export async function GET(request: Request) {
 export async function POST(request: Request) {
   const refused = blocked(request);
   if (refused) return refused;
-  let body: { add?: unknown; licence?: unknown; key?: unknown } = {};
+  let body: { add?: unknown; licence?: unknown; key?: unknown; claudeDesktop?: unknown } = {};
   try {
     body = (await request.json()) as typeof body;
   } catch {
@@ -71,6 +72,11 @@ export async function POST(request: Request) {
       return json(await status(false));
     }
     if (!aiUnlocked()) return json({ error: LICENCE_NEEDED }, 402);
+    // Open Claude Desktop, or restart it so it loads Kiln (only on the buyer's click: it stops a reply in progress).
+    if (body.claudeDesktop === "open" || body.claudeDesktop === "restart") {
+      await openClaudeDesktop(body.claudeDesktop === "restart");
+      return json(await status(true));
+    }
     if (body.add === "claude-desktop") await addToClaudeDesktop();
     else if (body.add === "claude-code") await addToClaudeCode();
     else return json({ error: "add must be \"claude-desktop\" or \"claude-code\"." }, 400);

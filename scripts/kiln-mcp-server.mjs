@@ -36,6 +36,17 @@ function bridgeUrl() {
 // The installed Windows app, when this script runs from one: started when Kiln isn't open yet.
 const appExe = openEditorAutomatically ? kilnAppExe() : null;
 
+// Tell Kiln this AI app has loaded it, at once and every minute while the app keeps this server running, so Kiln's
+// setup and its AI button show "connected" before the first request. A plain fetch: it never starts Kiln and never
+// fails the server (Kiln may not be running, or not licensed yet).
+function checkIn() {
+  fetch(bridgeUrl(), { headers: accessToken ? { Authorization: `Bearer ${accessToken}` } : {}, signal: AbortSignal.timeout(5000) })
+    .then((response) => response.body?.cancel())
+    .catch(() => {});
+}
+checkIn();
+setInterval(checkIn, 60000).unref();
+
 /** Starts the installed Kiln and waits up to a minute for its server to answer. */
 async function startKilnApp(options, timeoutMs) {
   const child = spawn(appExe, [], { stdio: "ignore", detached: true });

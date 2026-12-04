@@ -1,11 +1,12 @@
 "use client";
 
-import { Check, ClipboardCopy, ExternalLink, Hand, KeyRound, LoaderCircle, MessageSquare, MousePointer2, Plug, Sparkles, Terminal, X } from "lucide-react";
+import { Check, ClipboardCopy, ExternalLink, Hand, KeyRound, LoaderCircle, MessageSquare, MousePointer2, Plug, RotateCcw, Sparkles, Terminal, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { EXAMPLE_PROMPTS as EXAMPLES, TEST_PROMPT } from "@/lib/kilnSetupPrompts";
 import { inEditorChatEnabled } from "@/lib/kilnFeatures";
 import { DESKTOP_BUILD } from "@/lib/kilnLocalApp";
 import { KILN_SOURCE_URL, KILN_SUPPORT_URL } from "@/lib/kilnSite";
+import { LIVE_MS } from "@/lib/kilnAiStatus";
 
 /** The in-editor chat, off in the desktop package until approved (lib/kilnFeatures.ts). */
 const CHAT_ON = inEditorChatEnabled(DESKTOP_BUILD);
@@ -108,6 +109,8 @@ export function KilnSetup({ onStartDesign, inEditor = false }: { onStartDesign: 
   const [handTips, setHandTips] = useState(false);
   const [licenceKey, setLicenceKey] = useState("");
   const [licenceBusy, setLicenceBusy] = useState(false);
+  const [desktopBusy, setDesktopBusy] = useState<"open" | "restart" | null>(null);
+  const [restarted, setRestarted] = useState(false);
   const openedAt = useRef(Date.now());
 
   const refresh = useCallback(async (quick = false) => {
@@ -213,6 +216,23 @@ export function KilnSetup({ onStartDesign, inEditor = false }: { onStartDesign: 
     }
   }
 
+  // Opens Claude Desktop, or restarts it so it loads Kiln. Restarting stops a reply it's writing: only on a click.
+  async function claudeDesktop(action: "open" | "restart") {
+    setDesktopBusy(action);
+    setError(null);
+    try {
+      const response = await fetch(SETUP_ROUTE, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ claudeDesktop: action }) });
+      const payload = (await response.json().catch(() => null)) as (Status & { error?: string }) | null;
+      if (!response.ok || !payload) throw new Error(payload?.error || `Setup answered ${response.status}`);
+      setStatus(payload);
+      if (action === "restart") setRestarted(true);
+    } catch (failure) {
+      setError(failure instanceof Error ? failure.message : String(failure));
+    } finally {
+      setDesktopBusy(null);
+    }
+  }
+
   function start(withChat: boolean) {
     remember(DONE_KEY, "1");
     setOpen(false);
@@ -227,6 +247,9 @@ export function KilnSetup({ onStartDesign, inEditor = false }: { onStartDesign: 
 
   const reached = status?.lastClientAt ?? null;
   const reachedNow = reached !== null && reached >= openedAt.current - 60_000;
+  // An AI app has Kiln loaded right now (its MCP server checks in every minute).
+  const live = reached !== null && Date.now() - reached < LIVE_MS;
+  const inDesktop = Boolean(status?.claudeDesktop.connected);
   const connected = reached !== null || Boolean(status?.claudeDesktop.connected) || added !== null;
   const steps: Step[] = ["welcome", "connect", "start"];
   const config = status ? JSON.stringify(status.config, null, 2) : "";
@@ -288,7 +311,7 @@ export function KilnSetup({ onStartDesign, inEditor = false }: { onStartDesign: 
                   <p className="kiln-setup-error" role="alert">Your licence is no longer active. {status.licence.revokedReason}</p>
                 ) : null}
                 <p>
-                  Building by hand is free. Connecting an AI app{CHAT_ON ? " and the Kiln AI chat" : ""} needs a licence: enter the key from your purchase email. Kiln checks it
+                  Building by hand is free. Connecting an AI app{CHAT_ON ? " and the Kiln AI chat" : ""} needs a licence: enter the key from your purchase email (it starts with KILN-, not the discount code). Kiln checks it
                   online once, then works offline too.
                 </p>
                 <form
@@ -302,7 +325,7 @@ export function KilnSetup({ onStartDesign, inEditor = false }: { onStartDesign: 
                     type="text"
                     value={licenceKey}
                     onChange={(event) => setLicenceKey(event.target.value)}
-                    placeholder="XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX"
+                    placeholder="KILN-XXXX-XXXX-XXXX"
                     aria-label="Licence key"
                     autoComplete="off"
                     spellCheck={false}
@@ -326,34 +349,75 @@ export function KilnSetup({ onStartDesign, inEditor = false }: { onStartDesign: 
 
             {!locked ? (
             <>
-            <div className={`kiln-setup-option${status?.claudeDesktop.connected ? " chosen" : ""}`}>
+            <div className={`kiln-setup-option kiln-setup-desktop${inDesktop ? " chosen" : ""}`}>
               <div className="kiln-setup-option-head">
                 <MessageSquare size={18} aria-hidden="true" />
                 <strong>Claude Desktop</strong>
                 <span className="kiln-setup-tag">Easiest</span>
               </div>
-              {status?.claudeDesktop.connected ? (
-                <p className="kiln-setup-ok">
-                  <Check size={16} aria-hidden="true" /> Kiln is added. {added === "claude-desktop" ? "Quit Claude Desktop completely and open it again to load it." : "If Claude Desktop was open, restart it once."}
-                </p>
-              ) : (
-                <>
-                  <p>
-                    {status?.claudeDesktop.installed ? "One click adds Kiln to Claude Desktop's settings; your other settings stay as they are." : (
+              <ol className="kiln-setup-numbered">
+                <li className={inDesktop ? "done" : "current"}>
+                  <div>
+                    <strong>Add Kiln to Claude Desktop</strong>
+                    {inDesktop ? (
+                      <p className="kiln-setup-ok"><Check size={16} aria-hidden="true" /> Added. Your other Claude Desktop settings are unchanged.</p>
+                    ) : (
                       <>
-                        Install{" "}
-                        <a href="https://claude.ai/download" target="_blank" rel="noopener noreferrer">
-                          Claude Desktop <ExternalLink size={12} aria-hidden="true" />
-                        </a>{" "}
-                        and sign in, then add Kiln with one click.
+                        <p>
+                          {status?.claudeDesktop.installed ? "One click puts Kiln in Claude Desktop's settings." : (
+                            <>
+                              First install{" "}
+                              <a href="https://claude.ai/download" target="_blank" rel="noopener noreferrer">
+                                Claude Desktop <ExternalLink size={12} aria-hidden="true" />
+                              </a>{" "}
+                              and sign in to your Claude account.
+                            </>
+                          )}
+                        </p>
+                        <button type="button" className="kiln-setup-secondary" onClick={() => void add("claude-desktop")} disabled={adding !== null}>
+                          {adding === "claude-desktop" ? <LoaderCircle size={14} className="spin" /> : <Plug size={14} aria-hidden="true" />} Add Kiln to Claude Desktop
+                        </button>
                       </>
                     )}
-                  </p>
-                  <button type="button" className="kiln-setup-secondary" onClick={() => void add("claude-desktop")} disabled={adding !== null}>
-                    {adding === "claude-desktop" ? <LoaderCircle size={14} className="spin" /> : <Plug size={14} aria-hidden="true" />} Add Kiln to Claude Desktop
-                  </button>
-                </>
-              )}
+                  </div>
+                </li>
+                <li className={live ? "done" : inDesktop ? "current" : ""}>
+                  <div>
+                    <strong>Restart Claude Desktop</strong>
+                    {live ? (
+                      <p className="kiln-setup-ok"><Check size={16} aria-hidden="true" /> Claude Desktop has loaded Kiln.</p>
+                    ) : (
+                      <>
+                        <p>Claude Desktop only loads Kiln when it starts. Kiln can close it and open it again for you; any reply it&apos;s writing right now stops.</p>
+                        <div className="kiln-setup-row">
+                          <button type="button" className="kiln-setup-primary" onClick={() => void claudeDesktop("restart")} disabled={!inDesktop || desktopBusy !== null}>
+                            {desktopBusy === "restart" ? <LoaderCircle size={14} className="spin" /> : <RotateCcw size={14} aria-hidden="true" />} Restart Claude Desktop for me
+                          </button>
+                        </div>
+                        <p className="kiln-setup-small">Or yourself: right-click Claude&apos;s icon by the clock, choose Quit, and open Claude again.</p>
+                        {inDesktop ? (
+                          <p className="kiln-setup-waiting" aria-live="polite"><LoaderCircle size={14} className="spin" aria-hidden="true" /> {restarted ? "Claude Desktop is starting. This turns green when it has loaded Kiln…" : "Waiting for Claude Desktop to load Kiln…"}</p>
+                        ) : null}
+                      </>
+                    )}
+                  </div>
+                </li>
+                <li className={live ? "current" : ""}>
+                  <div>
+                    <strong>Chat in Claude Desktop, not here</strong>
+                    <p>Type what you want in Claude Desktop, like you&apos;d ask a friend with calipers. Claude builds it in Kiln, and you watch the part appear in this window. Try:</p>
+                    <div className="kiln-setup-prompt">
+                      <code>{EXAMPLES[0]}</code>
+                      <CopyButton text={EXAMPLES[0]} />
+                    </div>
+                    <div className="kiln-setup-row">
+                      <button type="button" className="kiln-setup-secondary" onClick={() => void claudeDesktop("open")} disabled={!inDesktop || desktopBusy !== null}>
+                        {desktopBusy === "open" ? <LoaderCircle size={14} className="spin" /> : <ExternalLink size={14} aria-hidden="true" />} Open Claude Desktop
+                      </button>
+                    </div>
+                  </div>
+                </li>
+              </ol>
             </div>
 
             {status?.claudeCode ? (
@@ -391,6 +455,7 @@ export function KilnSetup({ onStartDesign, inEditor = false }: { onStartDesign: 
               ) : null}
             </details>
 
+            {!inDesktop ? (
             <div className={`kiln-setup-test${reached !== null ? " ok" : ""}`} aria-live="polite">
               {reached !== null ? (
                 <p className="kiln-setup-ok">
@@ -409,6 +474,7 @@ export function KilnSetup({ onStartDesign, inEditor = false }: { onStartDesign: 
                 </>
               )}
             </div>
+            ) : null}
 
             </>
             ) : null}
@@ -446,7 +512,7 @@ export function KilnSetup({ onStartDesign, inEditor = false }: { onStartDesign: 
             <h2 id="kiln-setup-title">{connected ? "You're ready" : "Start building"}</h2>
             {connected ? (
               <>
-                <p className="kiln-setup-lead">Open a new design, then ask your AI app for a part. Try one of these, or write your own:</p>
+                <p className="kiln-setup-lead">Open a new design, then <strong>type your request in {inDesktop ? "Claude Desktop" : "your AI app"}</strong>: it builds the part right here in Kiln. Try one of these, or write your own:</p>
                 <ul className="kiln-setup-examples">
                   {EXAMPLES.map((example) => (
                     <li key={example}>
@@ -458,7 +524,7 @@ export function KilnSetup({ onStartDesign, inEditor = false }: { onStartDesign: 
                 </ul>
               </>
             ) : (
-              <p className="kiln-setup-lead">You can connect your AI app later with {CHAT_ON ? "the plug button on the Kiln AI chat" : "Connect your AI on the start page"}, or from the guide. Everything you build by hand works the same.</p>
+              <p className="kiln-setup-lead">You can connect your AI app later with the AI button at the bottom right of the editor, or Connect your AI on the start page. Everything you build by hand works the same.</p>
             )}
             <button type="button" className="kiln-setup-link kiln-setup-toggle" onClick={() => setHandTips(!handTips)} aria-expanded={handTips}>
               <MousePointer2 size={14} aria-hidden="true" /> {handTips ? "Hide" : "Show"} the basics of building by hand

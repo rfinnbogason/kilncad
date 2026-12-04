@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connect your AI to Kiln CAD | Claude Desktop setup</title>
+<meta name="description" content="How to connect Claude Desktop, Claude Code or another MCP app to Kiln CAD, so your AI builds 3D-printable parts in Kiln while you watch. Three steps, about two minutes.">
+<meta name="theme-color" content="#0b1015">
+<link rel="icon" href="img/kiln-icon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://kilncad.com/connect">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kiln CAD">
+<meta property="og:url" content="https://kilncad.com/connect">
+<meta property="og:title" content="Connect your AI to Kiln CAD">
+<meta property="og:description" content="How to connect Claude Desktop, Claude Code or another MCP app to Kiln CAD, so your AI builds 3D-printable parts in Kiln while you watch. Three steps, about two minutes.">
+<meta property="og:image" content="https://kilncad.com/img/kiln-social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Kiln home"><img src="img/kiln-icon.svg" alt="" width="30" height="30"><span class="wordmark">Kiln</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="./#how">How it works</a>
+      <a href="./#pricing">Pricing</a>
+      <a href="download.html">Download</a>
+      <a href="/parts/">Free parts</a>
+      <a href="connect.html" aria-current="page">Connect your AI</a>
+      <a href="support.html">Support</a>
+    </nav>
+    <a class="btn btn-primary btn-small" href="/buy">Buy Kiln</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="wrap page-head">
+    <p class="sheet-label"><b>Setup</b> About two minutes</p>
+    <h1>Connect your AI to Kiln</h1>
+    <p>Kiln has no AI of its own. You describe a part in the AI app you already use, such as Claude Desktop, and it builds the part in Kiln while you watch. Here is how to connect them.</p>
+  </div>
+  <div class="wrap prose">
+    <div class="note">
+      <p><strong>The one thing to know:</strong> you type your request <strong>in Claude Desktop</strong> (or your other AI app), not in Kiln. Kiln is where the part appears. Keep both windows open side by side.</p>
+    </div>
+
+    <h2>Claude Desktop (easiest)</h2>
+    <p>You need Kiln installed, your licence key from the purchase email, and <a href="https://claude.ai/download">Claude Desktop</a> signed in with your own Claude account.</p>
+    <ol class="numbered">
+      <li><div><strong>Open the setup in Kiln.</strong> It opens by itself the first time. Later, click the <em>AI button</em> at the bottom right of the editor. Enter your licence key (it starts with <code>KILN-</code>).</div></li>
+      <li><div><strong>Click <em>Add Kiln to Claude Desktop</em>.</strong> Kiln adds itself to Claude Desktop's settings. Your other Claude settings stay as they are.</div></li>
+      <li><div><strong>Click <em>Restart Claude Desktop for me</em>.</strong> Claude Desktop only loads Kiln when it starts. Kiln closes it and opens it again (any reply Claude is writing at that moment stops). To do it yourself instead, right-click Claude's icon by the clock, choose <em>Quit</em>, and open Claude again.</div></li>
+      <li><div><strong>Wait for the green light.</strong> Within a minute the AI button in Kiln turns green and reads <em>AI connected</em>.</div></li>
+      <li><div><strong>Type your request in Claude Desktop.</strong> For example:<code class="prompt">Use the Kiln tools to build a wall hook for a 20 mm towel rail, with two screw holes.</code>The part appears in Kiln. Change any size by hand afterwards, then export it for your slicer.</div></li>
+    </ol>
+
+    <h2>What the AI button means</h2>
+    <dl class="specs">
+      <dt>AI connected</dt><dd>Your AI app has Kiln loaded. Type your request there.</dd>
+      <dt>Restart Claude Desktop</dt><dd>Kiln is in Claude Desktop's settings, but Claude Desktop hasn't been restarted since. Click the button and choose <em>Restart Claude Desktop</em>.</dd>
+      <dt>Connect your AI</dt><dd>No AI app has Kiln yet. Click it to open the setup.</dd>
+      <dt>AI: licence needed</dt><dd>Enter the licence key from your purchase email. Building by hand works without one.</dd>
+    </dl>
+
+    <h2>Claude Code</h2>
+    <p>In Kiln's setup, click <em>Add Kiln to Claude Code</em>. Kiln is then available in Claude Code in every folder. Start a new Claude Code session and ask it to build a part with the Kiln tools.</p>
+
+    <h2>Codex, Cursor, Windsurf, Gemini CLI and other MCP apps</h2>
+    <p>Open <em>Other AI apps</em> in Kiln's setup. It shows the settings block to paste into your app's MCP settings, with the paths for your computer filled in. Restart the app afterwards so it loads Kiln.</p>
+
+    <h2>If it doesn't connect</h2>
+    <ul>
+      <li><strong>The light stays orange after a restart.</strong> Make sure Claude Desktop really closed: look for its icon by the clock and quit it from there, then open it again.</li>
+      <li><strong>Claude says it has no Kiln tools.</strong> Start a new chat in Claude Desktop after the restart, and check that Kiln is switched on in its tools list (in the message box).</li>
+      <li><strong>Claude asks for permission to use a Kiln tool.</strong> That's normal: allow it, or choose <em>Always allow</em> for Kiln.</li>
+      <li><strong>Kiln is closed.</strong> Your AI app opens it for you when it starts building.</li>
+    </ul>
+    <p>Still stuck? Write to <a href="mailto:support@kilncad.com">support@kilncad.com</a> and we'll help you connect.</p>
+    <div class="note cyan"><p>Kiln never sees your AI account or password. Your AI app runs on your own Claude (or other) subscription and talks to Kiln on your own computer only.</p></div>
+  </div>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="./"><img src="img/kiln-icon.svg" alt="" width="26" height="26"><span class="wordmark">Kiln</span></a>
+        <p>3D design for 3D printing, built by your own AI and finished by hand.</p>
+      </div>
+      <div><h4>Product</h4><ul><li><a href="download.html">Download</a></li><li><a href="/parts/">Free parts</a></li><li><a href="/buy">Buy</a></li><li><a href="./#pricing">Pricing</a></li></ul></div>
+      <div><h4>Help</h4><ul><li><a href="connect.html">Connect your AI</a></li><li><a href="support.html">Support</a></li><li><a href="refunds.html">Refunds</a></li><li><a href="privacy.html">Privacy</a></li></ul></div>
+      <div><h4>Open source</h4><ul><li><a href="/source">Source code</a></li><li><a href="/source/releases">Release notes</a></li></ul></div>
+    </div>
+    <div class="foot-legal">
+      <span>© 2026 Kiln. Free software under the GNU Affero General Public License 3.0.</span>
+      <span>Claude and Claude Code are trademarks of Anthropic, PBC; Codex of OpenAI; Cursor of Anysphere; Windsurf and Gemini of their owners. Kiln is independent and not affiliated with or endorsed by them.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -70,7 +70,7 @@ export const KILN_FILE_TYPES_FORMAT_VERSION = 4;
 /** The newest format this Kiln reads. */
 export const KILN_NEWEST_READABLE_FORMAT_VERSION = KILN_FILE_TYPES_FORMAT_VERSION;
 export const KILN_OLDEST_READABLE_FORMAT_VERSION = 1;
-export const KILN_CREATED_WITH_VERSION = "1.176.0";
+export const KILN_CREATED_WITH_VERSION = "1.177.0";
 export const KILN_MEDIA_TYPE = "application/vnd.kiln.project+zip";
 
 export const KILN_LIMITS = {

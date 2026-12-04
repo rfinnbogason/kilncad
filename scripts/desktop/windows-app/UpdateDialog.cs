@@ -52,6 +52,8 @@ namespace Kiln
                 Multiline = true, ReadOnly = true, ScrollBars = ScrollBars.Vertical, BorderStyle = BorderStyle.None,
                 BackColor = Panel, ForeColor = Text1, Location = new Point(24, 112), Size = new Size(472, 170),
             };
+            // Read-only notes: not a tab stop, so the window doesn't open with all their text selected.
+            notes.TabStop = false;
             progress.Location = new Point(24, 296);
             progress.Size = new Size(472, 8);
             progress.Visible = false;
@@ -92,6 +94,12 @@ namespace Kiln
             Controls.AddRange(new Control[] { logo, title, subtitle, notes, progress, status, update, later, skip });
             AcceptButton = update;
             CancelButton = later;
+        }
+
+        protected override void OnShown(EventArgs e)
+        {
+            base.OnShown(e);
+            update.Focus();
         }
 
         protected override void OnHandleCreated(EventArgs e)
