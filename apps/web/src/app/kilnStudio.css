@@ -351,6 +351,12 @@ html[data-theme="dark"] .toolbar-icon.active {
   margin-top: 26px;
 }
 
+.kiln-hero-copied {
+  margin: 10px 0 0;
+  font-size: 13px;
+  color: var(--kiln-cyan, #61d5e0);
+}
+
 .kiln-hero-try-label {
   display: inline-flex;
   align-items: center;

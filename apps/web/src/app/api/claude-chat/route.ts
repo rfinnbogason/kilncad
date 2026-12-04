@@ -4,7 +4,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { claudeCommand, mcpConfigSnippet, projectRoot } from "@/lib/kilnAiConnect";
 import { aiUnlocked, LICENCE_NEEDED } from "@/lib/kilnLicence";
-import { runsOnThisComputer } from "@/lib/kilnLocalApp";
+import { inEditorChatEnabled } from "@/lib/kilnFeatures";
+import { isDesktopServer, runsOnThisComputer } from "@/lib/kilnLocalApp";
 import { isLocalRequest } from "@/lib/kilnMcpLocalRequest";
 import { mcpRemoteSettings } from "@/lib/kilnMcpRemote";
 
@@ -94,6 +95,8 @@ function jsonError(error: string, status: number) {
 
 function chatBlocked(request: Request) {
   if (!runsOnThisComputer()) return jsonError("The Claude chat only runs in Kiln on your own computer.", 404);
+  // Off in the desktop package until Anthropic approves it (lib/kilnFeatures.ts); the panel hides on a 404.
+  if (!inEditorChatEnabled(isDesktopServer())) return jsonError("The Kiln AI chat isn't available in this version.", 404);
   if (mcpRemoteSettings().requested) return jsonError("The Claude chat is off while remote MCP use is switched on.", 403);
   if (!isLocalRequest(request)) return jsonError("The Claude chat only accepts localhost requests.", 403);
   return null;

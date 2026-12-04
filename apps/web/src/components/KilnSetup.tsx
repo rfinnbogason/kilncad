@@ -3,7 +3,12 @@
 import { Check, ClipboardCopy, ExternalLink, Hand, KeyRound, LoaderCircle, MessageSquare, MousePointer2, Plug, Sparkles, Terminal, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { EXAMPLE_PROMPTS as EXAMPLES, TEST_PROMPT } from "@/lib/kilnSetupPrompts";
+import { inEditorChatEnabled } from "@/lib/kilnFeatures";
+import { DESKTOP_BUILD } from "@/lib/kilnLocalApp";
 import { KILN_SOURCE_URL, KILN_SUPPORT_URL } from "@/lib/kilnSite";
+
+/** The in-editor chat, off in the desktop package until approved (lib/kilnFeatures.ts). */
+const CHAT_ON = inEditorChatEnabled(DESKTOP_BUILD);
 
 /**
  * Kiln's first-run setup, on the start page: what Kiln is, connecting the user's own AI app
@@ -283,7 +288,7 @@ export function KilnSetup({ onStartDesign, inEditor = false }: { onStartDesign: 
                   <p className="kiln-setup-error" role="alert">Your licence is no longer active. {status.licence.revokedReason}</p>
                 ) : null}
                 <p>
-                  Building by hand is free. Connecting an AI app and the Kiln AI chat need a licence: enter the key from your purchase email. Kiln checks it
+                  Building by hand is free. Connecting an AI app{CHAT_ON ? " and the Kiln AI chat" : ""} needs a licence: enter the key from your purchase email. Kiln checks it
                   online once, then works offline too.
                 </p>
                 <form
@@ -361,7 +366,7 @@ export function KilnSetup({ onStartDesign, inEditor = false }: { onStartDesign: 
                   <p className="kiln-setup-ok"><Check size={16} aria-hidden="true" /> Kiln is added to Claude Code, in every folder.</p>
                 ) : (
                   <>
-                    <p>Adds Kiln to Claude Code ({status.claudeCode}) in every folder. It also powers the Kiln AI chat inside the editor.</p>
+                    <p>Adds Kiln to Claude Code ({status.claudeCode}) in every folder.{CHAT_ON ? " It also powers the Kiln AI chat inside the editor." : ""}</p>
                     <button type="button" className="kiln-setup-secondary" onClick={() => void add("claude-code")} disabled={adding !== null}>
                       {adding === "claude-code" ? <LoaderCircle size={14} className="spin" /> : <Plug size={14} aria-hidden="true" />} Add Kiln to Claude Code
                     </button>
@@ -453,7 +458,7 @@ export function KilnSetup({ onStartDesign, inEditor = false }: { onStartDesign: 
                 </ul>
               </>
             ) : (
-              <p className="kiln-setup-lead">You can connect your AI app later with the plug button on the Kiln AI chat, or from the guide. Everything you build by hand works the same.</p>
+              <p className="kiln-setup-lead">You can connect your AI app later with {CHAT_ON ? "the plug button on the Kiln AI chat" : "Connect your AI on the start page"}, or from the guide. Everything you build by hand works the same.</p>
             )}
             <button type="button" className="kiln-setup-link kiln-setup-toggle" onClick={() => setHandTips(!handTips)} aria-expanded={handTips}>
               <MousePointer2 size={14} aria-hidden="true" /> {handTips ? "Hide" : "Show"} the basics of building by hand
@@ -466,7 +471,7 @@ export function KilnSetup({ onStartDesign, inEditor = false }: { onStartDesign: 
               </ol>
             ) : null}
             <div className="kiln-setup-actions">
-              {status?.claudeCode && !locked ? (
+              {CHAT_ON && status?.claudeCode && !locked ? (
                 <button type="button" className="kiln-setup-secondary" onClick={() => start(true)}>
                   <MessageSquare size={16} aria-hidden="true" /> Chat inside Kiln
                 </button>

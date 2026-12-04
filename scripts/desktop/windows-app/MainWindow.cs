@@ -179,7 +179,11 @@ namespace Kiln
             switch (KilnServer.CheckPort())
             {
                 case KilnServer.PortState.Kiln:
-                    return; // Kiln's server is already running (for example started from Start Kiln.cmd): use it.
+                    return; // This installation's own engine is still running (from a moment ago): use it.
+                case KilnServer.PortState.OtherKiln:
+                    throw new UserFacingException(
+                        "Another copy of Kiln is already running on this computer (perhaps the zip version, or one started from another folder).\n\nClose it, then open Kiln again.",
+                        null);
                 case KilnServer.PortState.OtherProgram:
                     throw new UserFacingException(
                         "Another program on this computer is using port 3000, which Kiln needs.\n\nClose that program (often a development server), then open Kiln again.",
@@ -291,7 +295,13 @@ namespace Kiln
                 {
                     try
                     {
-                        using (var pipe = new NamedPipeServerStream(Program.PipeName, PipeDirection.In, 1, PipeTransmissionMode.Byte))
+                        // Only this Windows user may talk to the window (another account on the PC can't steer it).
+                        var security = new System.IO.Pipes.PipeSecurity();
+                        security.AddAccessRule(new System.IO.Pipes.PipeAccessRule(
+                            System.Security.Principal.WindowsIdentity.GetCurrent().User,
+                            System.IO.Pipes.PipeAccessRights.ReadWrite | System.IO.Pipes.PipeAccessRights.CreateNewInstance,
+                            System.Security.AccessControl.AccessControlType.Allow));
+                        using (var pipe = new NamedPipeServerStream(Program.PipeName, PipeDirection.In, 1, PipeTransmissionMode.Byte, PipeOptions.None, 0, 0, security))
                         {
                             pipe.WaitForConnection();
                             var reader = new StreamReader(pipe, Encoding.UTF8);

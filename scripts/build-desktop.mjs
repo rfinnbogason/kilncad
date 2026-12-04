@@ -32,6 +32,7 @@ if (process.platform !== "win32" || process.arch !== "x64") {
 }
 
 const name = `Kiln-${version}-windows-x64`;
+const signCommand = process.env.KILN_SIGNTOOL?.trim() || "";
 const outRoot = join(root, "dist", "desktop");
 const out = join(outRoot, name);
 const app = join(out, "app");
@@ -184,6 +185,16 @@ if (args.has("--installer") || args.has("--app")) {
     cpSync(join(appOut, file), join(out, file));
   }
   rmSync(appOut, { recursive: true, force: true });
+  if (signCommand) signFile(join(out, "Kiln.exe"));
+}
+
+// Code signing (Windows' "Windows protected your PC" warning goes away for signed files). Off until KILN_SIGNTOOL
+// holds the signing command with $f where the file goes, for example Microsoft's Artifact Signing:
+//   signtool sign /v /fd SHA256 /tr http://timestamp.acs.microsoft.com /td SHA256 /dlib <path>\Azure.CodeSigning.Dlib.dll /dmdf <path>\metadata.json $f
+// It signs Kiln.exe here and, through Inno Setup's SignTool, the installer and its uninstaller.
+function signFile(file) {
+  step(`Signing ${relative(root, file)}`);
+  run(signCommand.replaceAll("$f", `"${file}"`));
 }
 
 // The installer: one Kiln-Setup-<version>.exe with Kiln's own wizard (scripts/desktop/installer/kiln.iss).
@@ -203,14 +214,21 @@ if (args.has("--installer")) {
   rmSync(setup, { force: true });
   const result = spawnSync(
     iscc,
-    ["/Q", `/DAppVersion=${version}`, `/DSourceDir=${out}`, `/DOutputDir=${outRoot}`, join(root, "scripts", "desktop", "installer", "kiln.iss")],
+    [
+      "/Q",
+      `/DAppVersion=${version}`,
+      `/DSourceDir=${out}`,
+      `/DOutputDir=${outRoot}`,
+      ...(signCommand ? ["/DSIGN", `/Skiln=${signCommand}`] : []),
+      join(root, "scripts", "desktop", "installer", "kiln.iss"),
+    ],
     { stdio: "inherit" },
   );
   if (result.status !== 0 || !existsSync(setup)) {
     console.error("Building the installer failed.");
     process.exit(1);
   }
-  console.log(`${relative(root, setup)} (${megabytes(statSync(setup).size)})`);
+  console.log(`${relative(root, setup)} (${megabytes(statSync(setup).size)})${signCommand ? ", signed" : ", not code-signed (set KILN_SIGNTOOL)"}`);
 }
 
 if (args.has("--zip")) {

@@ -29,7 +29,7 @@ namespace Kiln
         internal event Action Exited;
         internal bool OwnsServer => process != null;
 
-        internal enum PortState { Free, Kiln, OtherProgram }
+        internal enum PortState { Free, Kiln, OtherKiln, OtherProgram }
 
         /// <summary>Whether port 3000 is free, already serves Kiln (another Kiln is running), or is held by another program.</summary>
         internal static PortState CheckPort()
@@ -40,7 +40,11 @@ namespace Kiln
                 using (var client = new WebClient())
                 {
                     string manifest = client.DownloadString(BaseUrl + "manifest.webmanifest");
-                    return manifest.IndexOf("kiln", StringComparison.OrdinalIgnoreCase) >= 0 ? PortState.Kiln : PortState.OtherProgram;
+                    if (manifest.IndexOf("kiln", StringComparison.OrdinalIgnoreCase) < 0) return PortState.OtherProgram;
+                    // Something answers as Kiln. Trust it only if it is this installation's own engine (left over
+                    // from a moment ago); any other program could merely claim to be Kiln and would then be shown
+                    // in Kiln's window with Kiln's trust.
+                    return ListenerIsOurs() ? PortState.Kiln : PortState.OtherKiln;
                 }
             }
             catch (Exception)
@@ -48,6 +52,52 @@ namespace Kiln
                 return PortState.OtherProgram;
             }
         }
+
+        /// <summary>Whether the program listening on 127.0.0.1:3000 is this installation's own runtime node.exe.</summary>
+        private static bool ListenerIsOurs()
+        {
+            try
+            {
+                int pid = ListenerProcessId(Port);
+                if (pid <= 0) return false;
+                string path = Process.GetProcessById(pid).MainModule.FileName;
+                string ours = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "runtime", "node.exe");
+                return string.Equals(Path.GetFullPath(path), Path.GetFullPath(ours), StringComparison.OrdinalIgnoreCase);
+            }
+            catch (Exception)
+            {
+                return false;
+            }
+        }
+
+        // The process that listens on a TCP port, from Windows' connection table (IPv4).
+        private static int ListenerProcessId(int port)
+        {
+            int size = 0;
+            GetExtendedTcpTable(IntPtr.Zero, ref size, false, 2 /* AF_INET */, 3 /* TCP_TABLE_OWNER_PID_LISTENER */, 0);
+            IntPtr table = Marshal.AllocHGlobal(size);
+            try
+            {
+                if (GetExtendedTcpTable(table, ref size, false, 2, 3, 0) != 0) return -1;
+                int rows = Marshal.ReadInt32(table);
+                IntPtr row = IntPtr.Add(table, 4);
+                for (int i = 0; i < rows; i++)
+                {
+                    // MIB_TCPROW_OWNER_PID: state, localAddr, localPort, remoteAddr, remotePort, owningPid (6 DWORDs).
+                    int localPort = (Marshal.ReadByte(row, 8) << 8) | Marshal.ReadByte(row, 9);
+                    if (localPort == port) return Marshal.ReadInt32(row, 20);
+                    row = IntPtr.Add(row, 24);
+                }
+                return -1;
+            }
+            finally
+            {
+                Marshal.FreeHGlobal(table);
+            }
+        }
+
+        [DllImport("iphlpapi.dll", SetLastError = true)]
+        private static extern uint GetExtendedTcpTable(IntPtr table, ref int size, bool sort, int family, int tableClass, uint reserved);
 
         internal static bool PortOpen(int timeoutMs)
         {

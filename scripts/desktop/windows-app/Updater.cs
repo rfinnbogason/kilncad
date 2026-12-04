@@ -118,7 +118,7 @@ namespace Kiln
         /// <summary>Starts the verified installer. Kiln then quits; the installer closes it, updates it and opens it again.</summary>
         internal static void Install(string installer)
         {
-            Process.Start(new ProcessStartInfo(installer, "/SILENT /SUPPRESSMSGBOXES /NORESTART /CLOSEAPPLICATIONS") { UseShellExecute = true });
+            Process.Start(new ProcessStartInfo(installer, "/SILENT /SUPPRESSMSGBOXES /NORESTART /CLOSEAPPLICATIONS /RELAUNCH=1") { UseShellExecute = true });
         }
 
         /// <summary>Removes downloaded installers once this Kiln is that version or newer.</summary>

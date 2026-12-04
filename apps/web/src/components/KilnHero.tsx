@@ -1,7 +1,13 @@
 "use client";
 
 import { ArrowRight, Plug, Plus, Sparkles } from "lucide-react";
+import { useState } from "react";
 import { CHAT_DRAFT_KEY, CHAT_OPEN_KEY, openKilnSetup } from "@/components/KilnSetup";
+import { inEditorChatEnabled } from "@/lib/kilnFeatures";
+import { DESKTOP_BUILD } from "@/lib/kilnLocalApp";
+
+/** Without the in-editor chat (desktop package until approved), an example is copied for the buyer's own AI app. */
+const CHAT_ON = inEditorChatEnabled(DESKTOP_BUILD);
 
 /**
  * The top of Kiln's start page, in Kiln Studio's look: what Kiln is in one line, a new design, and
@@ -24,7 +30,14 @@ function remember(key: string, value: string) {
 }
 
 export function KilnHero({ onCreate }: { onCreate: () => void }) {
-  function tryExample(prompt: string) {
+  const [copied, setCopied] = useState<string | null>(null);
+
+  function tryExample(prompt: string, label: string) {
+    if (!CHAT_ON) {
+      void navigator.clipboard?.writeText(prompt).catch(() => undefined);
+      setCopied(label);
+      return;
+    }
     remember(CHAT_OPEN_KEY, "1");
     remember(CHAT_DRAFT_KEY, prompt);
     onCreate();
@@ -56,7 +69,7 @@ export function KilnHero({ onCreate }: { onCreate: () => void }) {
           <ul>
             {TRY.map((example) => (
               <li key={example.label}>
-                <button type="button" onClick={() => tryExample(example.prompt)}>
+                <button type="button" onClick={() => tryExample(example.prompt, example.label)}>
                   <strong>{example.label}</strong>
                   <span>{example.detail}</span>
                   <ArrowRight size={14} aria-hidden="true" />
@@ -64,6 +77,11 @@ export function KilnHero({ onCreate }: { onCreate: () => void }) {
               </li>
             ))}
           </ul>
+          {copied ? (
+            <p className="kiln-hero-copied" role="status">
+              Copied the {copied.toLowerCase()} request. Open a new design, then paste it into Claude Desktop or your AI app.
+            </p>
+          ) : null}
         </div>
       </div>
 

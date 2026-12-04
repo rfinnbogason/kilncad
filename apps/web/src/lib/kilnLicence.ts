@@ -263,4 +263,4 @@ export function aiUnlocked(options: Options = {}) {
 }
 
 export const LICENCE_NEEDED =
-  "Kiln's AI features need an activated licence. Open Kiln, click the plug button on the Kiln AI chat (or Connect your AI in the setup) and enter the licence key from your purchase email.";
+  "Kiln's AI features need an activated licence. Open Kiln, click Connect your AI on the start page and enter the licence key from your purchase email.";

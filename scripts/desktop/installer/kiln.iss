@@ -49,6 +49,11 @@ WizardSmallImageFile=..\art\wizard-small-58.png,..\art\wizard-small-77.png,..\ar
 WizardImageBackColor=#0b1015
 Compression=lzma2/ultra64
 SolidCompression=yes
+#ifdef SIGN
+; Code signing, when build-desktop.mjs has a signing command (KILN_SIGNTOOL): signs the installer and the uninstaller.
+SignTool=kiln
+SignedUninstaller=yes
+#endif
 ; Close a running Kiln (the window and its engine) before updating its files, and offer to restart it after.
 CloseApplications=force
 RestartApplications=yes
@@ -88,8 +93,9 @@ Name: "{autodesktop}\Kiln"; Filename: "{app}\Kiln.exe"; AppUserModelID: "Kiln.Ap
 
 [Run]
 Filename: "{app}\Kiln.exe"; Description: "Open Kiln now"; Flags: nowait postinstall skipifsilent
-; An update Kiln started itself runs silently: open Kiln again when it's done.
-Filename: "{app}\Kiln.exe"; Flags: nowait; Check: WizardSilent
+; An update Kiln started itself (silent, with /RELAUNCH=1): open Kiln again when it's done. Other silent installs
+; (an IT department deploying Kiln) don't open it.
+Filename: "{app}\Kiln.exe"; Flags: nowait; Check: RelaunchAfterUpdate
 
 [UninstallRun]
 ; Stop a running Kiln before its files are removed.
@@ -98,3 +104,9 @@ Filename: "{sys}\taskkill.exe"; Parameters: "/F /IM Kiln.exe"; Flags: runhidden;
 [UninstallDelete]
 ; Files the running app writes into its own folder (Next.js's page cache). Designs and the licence live elsewhere.
 Type: filesandordirs; Name: "{app}\app"
+
+[Code]
+function RelaunchAfterUpdate: Boolean;
+begin
+  Result := WizardSilent and (ExpandConstant('{param:relaunch|0}') = '1');
+end;
