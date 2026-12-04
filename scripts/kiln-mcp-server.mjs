@@ -6,7 +6,8 @@ import { tools as editorTools } from "./kiln-mcp-tools.mjs";
 import { compactTools, describeFields } from "./kiln-mcp-compact.mjs";
 import { checkSpec, compositeTools, duplicateObjects, runPlan } from "./kiln-mcp-composite.mjs";
 import { guideTool, readGuideFile } from "./kiln-mcp-guide.mjs";
-import { isLocalBridgeUrl, openEditorAndWait } from "./kiln-mcp-open.mjs";
+import { spawn } from "node:child_process";
+import { isLocalBridgeUrl, kilnAppExe, openEditorAndWait } from "./kiln-mcp-open.mjs";
 import { withChatPicture } from "./kiln-mcp-chat-picture.mjs";
 import { createNotesSeen, notesWaitMs, waitForNotes } from "./kiln-mcp-notes-wait.mjs";
 
@@ -32,14 +33,34 @@ function bridgeUrl() {
  * fetch() against a dev server that is not running only says "fetch failed".
  * Name what is missing instead, and never wait forever on a server that hangs.
  */
+// The installed Windows app, when this script runs from one: started when Kiln isn't open yet.
+const appExe = openEditorAutomatically ? kilnAppExe() : null;
+
+/** Starts the installed Kiln and waits up to a minute for its server to answer. */
+async function startKilnApp(options, timeoutMs) {
+  const child = spawn(appExe, [], { stdio: "ignore", detached: true });
+  child.on("error", () => {});
+  child.unref();
+  for (let waited = 0; waited < 60000; waited += 1000) {
+    await new Promise((resolve) => setTimeout(resolve, 1000));
+    try {
+      return await fetch(bridgeUrl(), { ...options, signal: AbortSignal.timeout(timeoutMs) });
+    } catch {
+      // Still starting.
+    }
+  }
+  throw new Error("Kiln was started but didn't answer within a minute. Open Kiln from the Start menu, then try again.");
+}
+
 async function bridgeFetch(options, timeoutMs) {
+  const headers = { ...(options.headers || {}), ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {}) };
   try {
-    const headers = { ...(options.headers || {}), ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {}) };
     return await fetch(bridgeUrl(), { ...options, headers, signal: AbortSignal.timeout(timeoutMs) });
   } catch (error) {
     if (error?.name === "TimeoutError") {
       throw new Error(`Kiln at ${baseUrl} did not answer within ${Math.round(timeoutMs / 1000)} s.`);
     }
+    if (appExe) return startKilnApp({ ...options, headers }, timeoutMs);
     throw new Error(
       `Cannot reach Kiln at ${baseUrl}. Start it with "npm run dev" and open an editor tab` +
         ` (set KILN_URL if it runs elsewhere; a copy on a NAS also needs KILN_MCP_REMOTE and KILN_MCP_TOKEN on the server).`,

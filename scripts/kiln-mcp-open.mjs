@@ -1,4 +1,7 @@
 import { spawn } from "node:child_process";
+import { existsSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 
 /**
  * Opening an editor tab for the AI client (#250). The editor is a page in a browser, so the MCP
@@ -36,13 +39,31 @@ export function openInDefaultBrowser(url, platform = process.platform) {
   child.unref();
 }
 
+/**
+ * The installed Windows app (Kiln.exe), when this script runs from one: it sits two folders up, beside app\.
+ * KILN_APP_EXE names it explicitly. Null on other platforms and in a source checkout.
+ */
+export function kilnAppExe(env = process.env, platform = process.platform, here = dirname(fileURLToPath(import.meta.url))) {
+  if (platform !== "win32") return null;
+  const candidate = env.KILN_APP_EXE?.trim() || join(here, "..", "..", "Kiln.exe");
+  return existsSync(candidate) ? candidate : null;
+}
+
+/** Opens `url` in the Kiln window when Kiln is installed (starting Kiln if needed), else in the default browser. */
+export function openEditorWindow(url, appExe = kilnAppExe()) {
+  if (!appExe) return openInDefaultBrowser(url);
+  const child = spawn(appExe, ["--open", url], { stdio: "ignore", detached: true, windowsHide: false });
+  child.on("error", () => openInDefaultBrowser(url));
+  child.unref();
+}
+
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 /**
  * Opens an editor tab and waits until one that was not there before has connected. `listEditors`
  * returns the connected editors ({ editors: [...] }), `open` starts the browser.
  */
-export async function openEditorAndWait({ baseUrl, listEditors, open = openInDefaultBrowser, wait = sleep, timeoutMs = 45000, stepMs = 1000 }) {
+export async function openEditorAndWait({ baseUrl, listEditors, open = openEditorWindow, wait = sleep, timeoutMs = 45000, stepMs = 1000 }) {
   if (!isLocalBridgeUrl(baseUrl)) {
     throw new Error(`Kiln at ${baseUrl} is not on this computer, so no editor can be opened from here. Open one in your browser at that address.`);
   }

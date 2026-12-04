@@ -5,7 +5,8 @@
 /buy                 https://buy.polar.sh/polar_cl_GDj52VPguqC9DmMQJPz9iQPRoVMMkLn7F7eCy0KYW7Z   302
 /source              https://github.com/rfinnbogason/kilncad                            302
 /source/*            https://github.com/rfinnbogason/kilncad/:splat                     302
-/download/windows    https://github.com/rfinnbogason/kilncad/releases/latest/download/Kiln-windows-x64.zip   302
+/download/windows    https://github.com/rfinnbogason/kilncad/releases/latest/download/Kiln-Setup.exe   302
+/download/windows-zip https://github.com/rfinnbogason/kilncad/releases/latest/download/Kiln-windows-x64.zip   302
 
 # The app links to /download and /support without .html. Cloudflare Pages serves
 # download.html at /download on its own; a rewrite rule here would make it loop.

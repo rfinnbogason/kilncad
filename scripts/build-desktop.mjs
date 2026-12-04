@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Builds Kiln for Windows as a folder people unzip and start: dist/desktop/Kiln-<version>-windows-x64/
+ * Builds Kiln for Windows: dist/desktop/Kiln-<version>-windows-x64/, and from it the installer and/or a zip
  *
  *   Start Kiln.cmd     starts the server on 127.0.0.1:3000 and opens the browser
  *   runtime/node.exe   the Node.js this script runs on, so buyers need nothing installed
@@ -12,7 +12,10 @@
  *
  *   npm run desktop            build, then assemble the folder
  *   npm run desktop -- --zip   also pack it as a .zip beside the folder
+ *   npm run desktop -- --installer    also build Kiln.exe (the app window) and Kiln-Setup-<version>.exe (Inno Setup 7)
  *   npm run desktop -- --skip-build   assemble from the last desktop build
+ *
+ * Build releases from a clone in a neutral folder (C:\kilncad-build): Next.js records the build folder's path.
  */
 import { spawnSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
@@ -168,6 +171,47 @@ const megabytes = (bytes) => `${Math.round(bytes / 1024 / 1024)} MB`;
 console.log(`\nKiln ${version} for Windows: ${relative(root, out)} (${megabytes(sizeOf(out))})`);
 if (links.placeholder) console.warn(`Warning: Kiln's web addresses still point at ${links.site}. Set them in apps/web/src/lib/kilnSite.ts.`);
 if (!nodeLicence) console.warn(`Warning: ${relative(root, nodeLicenceFile)} is missing, so NOTICES only links to Node.js's licence.`);
+
+// Kiln.exe, the app window (scripts/desktop/windows-app): starts the server without a console window and shows
+// Kiln in WebView2. Needs the .NET SDK to build; buyers need nothing (.NET Framework 4.8 is part of Windows).
+if (args.has("--installer") || args.has("--app")) {
+  step("Building Kiln.exe");
+  const appOut = join(outRoot, ".kiln-app");
+  rmSync(appOut, { recursive: true, force: true });
+  run(`dotnet build "${join(root, "scripts", "desktop", "windows-app", "KilnApp.csproj")}" -c Release -o "${appOut}" --nologo -v q`);
+  // The window uses the WinForms control and the x64 loader; the WPF control and other platforms' loaders are unused.
+  for (const file of ["Kiln.exe", "Kiln.exe.config", "Microsoft.Web.WebView2.Core.dll", "Microsoft.Web.WebView2.WinForms.dll", "WebView2Loader.dll"]) {
+    cpSync(join(appOut, file), join(out, file));
+  }
+  rmSync(appOut, { recursive: true, force: true });
+}
+
+// The installer: one Kiln-Setup-<version>.exe with Kiln's own wizard (scripts/desktop/installer/kiln.iss).
+if (args.has("--installer")) {
+  step("Building the installer");
+  const iscc = [
+    process.env.ISCC,
+    join(process.env.LOCALAPPDATA || "", "Programs", "Inno Setup 7", "ISCC.exe"),
+    join(process.env["ProgramFiles(x86)"] || "", "Inno Setup 7", "ISCC.exe"),
+    join(process.env.ProgramFiles || "", "Inno Setup 7", "ISCC.exe"),
+  ].find((path) => path && existsSync(path));
+  if (!iscc) {
+    console.error("Inno Setup 7 isn't installed (https://jrsoftware.org/isdl.php), or set ISCC to its ISCC.exe.");
+    process.exit(1);
+  }
+  const setup = join(outRoot, `Kiln-Setup-${version}.exe`);
+  rmSync(setup, { force: true });
+  const result = spawnSync(
+    iscc,
+    ["/Q", `/DAppVersion=${version}`, `/DSourceDir=${out}`, `/DOutputDir=${outRoot}`, join(root, "scripts", "desktop", "installer", "kiln.iss")],
+    { stdio: "inherit" },
+  );
+  if (result.status !== 0 || !existsSync(setup)) {
+    console.error("Building the installer failed.");
+    process.exit(1);
+  }
+  console.log(`${relative(root, setup)} (${megabytes(statSync(setup).size)})`);
+}
 
 if (args.has("--zip")) {
   step("Packing the zip");

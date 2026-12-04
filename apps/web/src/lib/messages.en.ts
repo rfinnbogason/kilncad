@@ -90,7 +90,7 @@ export const MESSAGES_EN = {
   "newVersion.notSaved": "Your open design is not saved. Reloading now would lose your newest changes: keep a copy with Export → KILN first.",
   "newVersion.reloadAnyway": "Reload anyway",
   "newVersion.later": "Later",
-  "dashboard.updateLocalHint": "A new Kiln is out. Click to download it from Kiln's website, then unzip it and start that one: your designs and your licence stay as they are.",
+  "dashboard.updateLocalHint": "A new Kiln is out. Click to download the installer from Kiln's website and run it: it updates Kiln in place, and your designs and your licence stay as they are.",
   "dashboard.updateBannerText": "A newer version of Kiln is available: {latest} (installed: {current})",
   "dashboard.updateBannerLink": "Release notes & download",
   "tabs.newerVersion": "Another tab already runs Kiln {version}, this one is still {current}. Reload it, or it keeps saving with the old version.",

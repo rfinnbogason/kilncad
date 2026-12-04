@@ -1,26 +1,24 @@
 Kiln for Windows
 ================
 
-Start:  double-click "Start Kiln". Kiln opens in your browser at http://127.0.0.1:3000/.
-Quit:   close the "Kiln" window in the taskbar.
-
-Nothing is installed. Keep this folder where you like (your Documents, say) and start
-Kiln from it.
-
-Update: Kiln tells you at the bottom of the start page when a new version is out.
-Download it from {{DOWNLOAD}} , unzip it and start that one. Your designs are kept by
-the browser and your licence in your Windows profile, so both are still there.
+Open:   Kiln in the Start menu (or the Kiln shortcut on your desktop).
+Quit:   close the Kiln window.
 
 Kiln runs only on this computer: no other computer on your network can reach it.
+
+Update: Kiln tells you at the bottom of its start page when a new version is out.
+Download the installer from {{DOWNLOAD}} and run it: it updates Kiln in place.
+Your designs and your licence stay as they are.
+
+Uninstall: Windows Settings > Apps > Kiln > Uninstall. Your designs and licence are
+kept on this computer, in case you install Kiln again.
 
 Connect your AI
 ---------------
 The first time Kiln opens, it walks you through connecting your own AI app (Claude
 Desktop, Claude Code, Codex, Cursor and others) to Kiln over MCP. Your AI app then
-builds right in the design you have open. Kiln never asks for an API key.
-
-If you move this folder later, open Kiln's setup again (the plug button in the chat
-panel) and connect your AI app once more: the connection points at this folder.
+builds right in the design you have open, and opens Kiln itself when it's closed.
+Kiln never asks for an API key.
 
 Licence key
 -----------
@@ -31,7 +29,13 @@ click "Move to another computer" in the setup first, then enter the key there.
 Help
 ----
 Questions, problems and bug reports: {{SUPPORT}}
-In the editor, "Bug report" at the bottom saves a ZIP you can send along.
+In the editor, "Bug report" at the bottom saves a ZIP file you can send along.
+If Kiln doesn't start, also attach %LOCALAPPDATA%\Kiln\logs\server.log.
+
+Without installing
+------------------
+The zip download has the same Kiln as a folder: unzip it and double-click
+"Start Kiln" to run it in your browser instead.
 
 Source code and licence
 -----------------------
