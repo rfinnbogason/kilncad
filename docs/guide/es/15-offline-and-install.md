@@ -1,0 +1,50 @@
+---
+title: Instalar como aplicación, trabajar sin conexión y alojarlo tú mismo
+summary: Abrir Kiln como un programa normal, incluso sin red, y cómo hacerlo funcionar en tu propio ordenador.
+---
+
+## Instalar como aplicación
+
+Kiln se puede instalar como un programa normal. Así tiene su propio icono y su propia ventana, sin barra de direcciones. Después de la primera visita, se abre incluso **sin internet**. Tus diseños se quedan en tu ordenador. Merece la pena instalarlo: la aplicación arranca más rápido, porque no tiene que volver a cargarse cada vez, funciona sin internet y le ahorra trabajo al servidor. No pierdes nada, porque Kiln te sigue avisando cuando sale una versión nueva. Eso también protege tus diseños: Safari en el Mac, el iPhone y el iPad borra los datos guardados de un sitio web que no se ha visitado en siete días, pero no los de una aplicación instalada.
+
+Si tu navegador lo permite, en la página de inicio aparece un aviso con {{ui:installHint.install}}. Si no:
+
+- **Chrome y Edge:** Haz clic en el icono de instalar que hay a la derecha de la barra de direcciones, o elige «Instalar como aplicación» en el menú del navegador.
+- **Safari en el Mac:** Menú «Archivo» y luego «Añadir al Dock».
+- **Safari en iPhone y iPad:** Icono de compartir y luego «Añadir a pantalla de inicio».
+- **Firefox:** en Windows, desde la versión 143, haz clic en el icono «Añadir pestaña a la barra de tareas», a la derecha de la barra de direcciones; en una ventana privada no aparece. Tus diseños se quedan como están. En los demás sistemas, Kiln se abre sin conexión en una pestaña.
+
+Puedes cerrar el aviso de la página de inicio con {{ui:installHint.dismiss}}. Si abres por segunda vez la aplicación instalada en Chrome o Edge, trae al frente la ventana que ya está abierta en lugar de abrir otra.
+
+En un ordenador, un Kiln instalado con Chrome o Edge se registra además como programa para los archivos `.kiln`: un doble clic en un diseño, en el explorador de archivos, lo abre en Kiln, y [[Ctrl]]+[[S]] guarda en ese mismo archivo. En Android no funciona, porque allí el navegador no permite asociar tipos de archivo a las aplicaciones web instaladas; abre el diseño con {{ui:dashboard.importGeometry}} en la página de inicio.
+
+## Actualizaciones
+
+Cuando hay una versión más reciente, Kiln lo indica en la página de inicio. En {{ui:dashboard.updateBannerLink}} puedes leer qué ha cambiado. El número de versión está abajo a la derecha. En cuanto recargas la página, tienes la versión nueva.
+
+En kiln.example y en otros servidores web, una página abierta se da cuenta sola de que hay una actualización. Pregunta al servidor por su versión de vez en cuando, cuando vuelves a la pestaña y, en el acto, si ha desaparecido algún archivo del programa que necesita. Si entretanto se ha instalado algo nuevo, una tarjeta abajo a la derecha te lo dice y enumera las novedades. {{ui:newVersion.reload}} guarda primero en el navegador el diseño que tienes abierto y luego vuelve a cargar la página; el diseño vuelve tal como lo dejaste. {{ui:newVersion.later}} aparta la tarjeta durante 15 minutos. No tardes mucho en recargar: una página que se queda en la versión antigua puede cargar partes de la nueva que no encajan con ella. La misma tarjeta aparece cuando eso ya ha pasado: los procesos de CAD en segundo plano, que solo se cargan la primera vez que los necesitas, indican de qué compilación son y, si no es la de la página (después de una actualización o con una copia guardada de una versión antigua), la tarjeta te pide que recargues antes de que las dos partes dejen de entenderse.
+
+Cuando Kiln está abierto en varias pestañas, se vigilan unas a otras: si otra pestaña ya tiene una versión más reciente, un aviso en la parte de abajo de la pestaña antigua te pide que la recargues. Y si el mismo diseño está abierto en dos pestañas, las dos te avisan, porque guardan automáticamente y se sobrescribirían la una a la otra. Si abres Kiln en otra pestaña cuando ya hay una abierta, la nueva te propone seguir en la antigua y se ofrece a cerrarse. Si quieres dos pestañas a propósito, por ejemplo para tener dos diseños uno al lado del otro, haz clic en {{ui:tabs.keepHere}} en esa pestaña nueva. Esta guía también se abre en una pestaña propia: mientras Kiln está abierto al lado, su botón de arriba a la derecha dice «Volver al editor» y cierra la guía en lugar de abrir el editor por segunda vez.
+
+## Idioma y aspecto
+
+El idioma se elige arriba a la derecha, en la lista de idiomas. El tema, a su lado, ofrece {{ui:theme.short.system}} (sigue al sistema operativo), {{ui:theme.short.light}}, {{ui:theme.short.dark}} y {{ui:theme.short.graphite}}, un gris oscuro neutro.
+
+## Alojarlo tú mismo
+
+Kiln es software libre (AGPL-3.0) y puedes hacerlo funcionar en tu propio ordenador o servidor, por ejemplo en un taller, una asociación o un colegio. Hay varias formas, que se describen en el [README de GitHub](https://kiln.example/source/README.es.md#primeros-pasos):
+
+- **Inicio rápido en Windows:** Una sola línea en PowerShell lo instala todo y crea un acceso directo en el escritorio. Si Kiln ya está en marcha, otro doble clic no arranca un segundo servidor: solo abre la página.
+- **Docker:** Para NAS y servidores domésticos, sin necesidad de instalar Node.js. Cada versión se publica como imagen lista para usar, `kiln/kiln`, en Docker Hub (y también como `ghcr.io/kiln/kiln`), para amd64 y arm64; `docker run -d -p 3000:3000 -v kiln-thumbnails:/app/.codex/project-thumbnails kiln/kiln:latest` la pone en marcha, y en un NAS la buscas en el registro del gestor de contenedores. El volumen `kiln-thumbnails` conserva las imágenes de vista previa de la página de inicio al actualizar; sin él, desaparecen cada vez que se vuelve a crear el contenedor, hasta que abres el diseño.
+- **Exportación estática:** El resultado son archivos normales que cualquier servidor web puede servir. Tienen que ir en la raíz de una dirección (`https://kiln.example.com/` o `http://192.168.0.5:8080/`), no en una subcarpeta ni abiertos desde el disco; el README explica los pasos. Con una carpeta `store` con permiso de escritura junto a `index.html` y PHP en el servidor, se convierte además en el almacenamiento compartido de los diseños.
+
+El puente MCP para asistentes de IA solo existe en el servidor de desarrollo o en una copia que alojes tú mismo y que lo active: consulta [Construir con una IA](chapter:ai-with-mcp).
+
+## Ayuda y comentarios
+
+- En el editor, el grupo {{ui:editor.group.help}} contiene la {{ui:editor.guide}}, con los pasos más importantes, y el resumen de los [atajos de teclado](chapter:shortcuts). Cada apartado de la guía rápida tiene un signo de interrogación que lleva al capítulo correspondiente de esta guía. Arriba en la guía rápida, {{ui:guide.fullGuide}} abre esta guía; la búsqueda de comandos ([[Ctrl]]+[[K]]) también la encuentra.
+
+![La guía rápida en el editor. Arriba aparecen vídeos hechos por otras personas, y cada apartado tiene un signo de interrogación.](shot:quick-guide)
+
+- Las preguntas, las sugerencias y los informes de errores son bienvenidos en el [foro](https://forum.drucktipps3d.de/forum/board/127-kiln/) y en [GitHub](https://kiln.example/source/discussions).
+- Lo que ha cambiado en cada versión está en las notas de la versión, que encontrarás en la parte de abajo de la página de inicio y del editor.

@@ -1,0 +1,380 @@
+/*
+ * Kiln Studio panels and dialogs: one treatment for the inspector, the object list, the tool panels,
+ * the settings and the other dialogs. Rounded steel cards on a steel shell, headings in Sora with
+ * Kiln's orange status dot, rounded fields with a cyan focus ring, sizes in cyan monospace.
+ *
+ * Loaded after kilnStudio.css (layout.tsx). Selectors start with `html[data-theme] body` so they
+ * win over the inherited `html[data-theme="dark"] .x` overrides.
+ */
+
+:root {
+  --kiln-shell: #ffffff;
+  --kiln-card: #f4f6f8;
+  --kiln-field: #ffffff;
+  --kiln-field-border: #c7ced6;
+  --kiln-field-hover: #83909d;
+  --kiln-hairline: #e3e7ec;
+  --kiln-text: #1e2329;
+  --kiln-text-soft: #3b4754;
+  --kiln-text-muted: #5b6773;
+  --kiln-backdrop: rgba(30, 35, 41, 0.42);
+  --kiln-panel-shadow: 0 12px 32px rgba(11, 16, 21, 0.14), 0 2px 6px rgba(11, 16, 21, 0.06);
+  --kiln-chip: #ffffff;
+  --kiln-chip-border: #c7ced6;
+}
+
+html[data-theme="dark"] {
+  --kiln-shell: #1e2329;
+  --kiln-card: #151b22;
+  --kiln-field: #0b1015;
+  --kiln-field-border: #3b4754;
+  --kiln-field-hover: #83909d;
+  --kiln-hairline: #2c3640;
+  --kiln-text: #f4f6f8;
+  --kiln-text-soft: #c7ced6;
+  --kiln-text-muted: #9aa6b2;
+  --kiln-backdrop: rgba(5, 8, 11, 0.66);
+  --kiln-panel-shadow: 0 16px 40px rgba(0, 0, 0, 0.5), 0 2px 6px rgba(0, 0, 0, 0.3);
+  --kiln-chip: #0b1015;
+  --kiln-chip-border: #3b4754;
+}
+
+/* The shells. */
+html[data-theme] body :is(
+  .shape-inspector,
+  .outliner-panel,
+  .edge-modifier-panel,
+  .split-panel,
+  .section-tool-popover,
+  .tape-tool-popover,
+  .pattern-picker-popover,
+  .detail-popover,
+  .attachments-panel,
+  .font-manager-panel,
+  .workspace-color-popover,
+  .top-action-panel,
+  .sketch-corner-dialog
+) {
+  color: var(--kiln-text);
+  background: var(--kiln-shell);
+  border: 1px solid var(--kiln-field-border);
+  box-shadow: var(--kiln-panel-shadow);
+}
+
+html[data-theme] body :is(
+  .outliner-panel,
+  .edge-modifier-panel,
+  .split-panel,
+  .section-tool-popover,
+  .tape-tool-popover,
+  .pattern-picker-popover,
+  .detail-popover,
+  .attachments-panel,
+  .font-manager-panel,
+  .workspace-color-popover,
+  .top-action-panel,
+  .sketch-corner-dialog
+) {
+  border-radius: 14px;
+}
+
+/* The inspector is docked to the right edge: only its left side is drawn. */
+html[data-theme] body .shape-inspector {
+  border-width: 0 0 0 1px;
+  border-radius: 0;
+  box-shadow: -8px 0 24px rgba(11, 16, 21, 0.12);
+  scrollbar-color: var(--kiln-field-border) transparent;
+}
+
+/* Headers: no band of their own; the title in Sora with Kiln's orange dot. */
+html[data-theme] body :is(.shape-inspector-header, .outliner-header, .split-panel-header, .section-popover-header, .workspace-modal-header) {
+  color: var(--kiln-text);
+  background: var(--kiln-shell);
+  border-bottom: 1px solid var(--kiln-hairline);
+}
+
+html[data-theme] body :is(.shape-inspector-header strong, .outliner-header strong, .split-panel-header strong, .section-popover-title, .workspace-modal-header strong) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--kiln-text);
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+html[data-theme] body :is(.shape-inspector-header strong, .outliner-header strong, .split-panel-header strong, .section-popover-title, .workspace-modal-header strong)::before {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 9px;
+  content: "";
+  vertical-align: 1px;
+  background: var(--kiln-orange);
+  border-radius: 50%;
+}
+
+html[data-theme] body .workspace-modal-header strong {
+  font-size: 17px;
+}
+
+/* Cards inside the inspector: steel with a hairline, never tinted. */
+html[data-theme] body :is(.property-card, .color-card, .shape-state-card) {
+  color: var(--kiln-text);
+  background: var(--kiln-card);
+  border: 1px solid var(--kiln-hairline);
+  border-radius: 12px;
+}
+
+html[data-theme] body .export-setting-section {
+  color: var(--kiln-text);
+  background: var(--kiln-shell);
+  border-bottom: 1px solid var(--kiln-hairline);
+}
+
+html[data-theme] body .export-dialog-body {
+  background: var(--kiln-card);
+}
+
+html[data-theme] body :is(.property-card-header, .color-card-header) {
+  color: var(--kiln-text);
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+html[data-theme] body :is(.property-card-header, .color-card-header) svg {
+  color: var(--kiln-text-muted);
+}
+
+html[data-theme] body .property-subheading {
+  color: var(--kiln-text-muted);
+  border-top-color: var(--kiln-hairline);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+html[data-theme] body :is(.property-hint, .select-property-hint, .selection-inspector-hint) {
+  color: var(--kiln-text-muted);
+}
+
+/* Fields: rounded steel, a cyan ring on focus. */
+html[data-theme] body :is(.shape-inspector, .outliner-panel, .edge-modifier-panel, .split-panel, .workspace-modal-card, .section-tool-popover, .pattern-picker-popover, .detail-popover, .export-dialog-body, .tape-tool-popover)
+  :is(input[type="text"], input[type="number"], input[type="search"], input:not([type]), select, textarea) {
+  color: var(--kiln-text);
+  background-color: var(--kiln-field);
+  border: 1px solid var(--kiln-field-border);
+  border-radius: 8px;
+}
+
+html[data-theme] body :is(.shape-inspector, .outliner-panel, .edge-modifier-panel, .split-panel, .workspace-modal-card, .section-tool-popover, .pattern-picker-popover, .detail-popover, .export-dialog-body, .tape-tool-popover)
+  :is(input, select, textarea):hover:not(:disabled):not(:focus) {
+  border-color: var(--kiln-field-hover);
+}
+
+html[data-theme] body :is(.shape-inspector, .outliner-panel, .edge-modifier-panel, .split-panel, .workspace-modal-card, .section-tool-popover, .pattern-picker-popover, .detail-popover, .export-dialog-body, .tape-tool-popover)
+  :is(input, select, textarea):focus {
+  border-color: var(--kiln-measure);
+  outline: 2px solid color-mix(in srgb, var(--kiln-measure) 35%, transparent);
+  outline-offset: 0;
+}
+
+/* Numbers with tabular digits, so they line up like on a drawing. */
+html[data-theme] body :is(.shape-inspector, .edge-modifier-panel, .split-panel, .section-tool-popover, .pattern-picker-popover, .tape-tool-popover) input[type="number"],
+html[data-theme] body .property-list input[inputmode="decimal"] {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Sliders, checkboxes and radios in Kiln orange. */
+html[data-theme] body :is(input[type="range"], input[type="checkbox"], input[type="radio"]) {
+  accent-color: var(--kiln-orange);
+}
+
+/* Buttons inside panels: rounded steel; orange only for the main action. */
+html[data-theme] body :is(.inspector-action-button, .edge-modifier-footer button, .split-panel-footer button, .section-popover-footer button, .workspace-modal-footer button, .export-dialog-footer button, .dashboard-confirm-dialog button) {
+  border-radius: 8px;
+}
+
+html[data-theme] body .inspector-action-button {
+  color: var(--kiln-text);
+  background: var(--kiln-field);
+  border: 1px solid var(--kiln-field-border);
+}
+
+html[data-theme] body .inspector-action-button:hover:not(:disabled) {
+  border-color: var(--kiln-orange);
+}
+
+html[data-theme] body :is(.edge-modifier-footer, .split-panel-footer, .section-popover-footer, .workspace-modal-footer, .export-dialog-footer) :is(.primary, button[type="submit"]) {
+  color: var(--kiln-on-orange);
+  background: var(--kiln-orange);
+  border-color: var(--kiln-orange);
+  font-weight: 700;
+}
+
+/* The sizes on the part: steel chips with cyan monospace numbers, like a drawing's dimensions. */
+html[data-theme] body :is(.dimension-label, .dimension-input) {
+  color: var(--kiln-measure);
+  background: var(--kiln-chip);
+  border: 1px solid var(--kiln-chip-border);
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(11, 16, 21, 0.18);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+/* Dialogs: a round steel card on a dimmed, blurred page. */
+html[data-theme] body :is(.workspace-modal-backdrop, .dashboard-confirm-overlay, .command-palette-backdrop, .kiln-setup-backdrop) {
+  background: var(--kiln-backdrop);
+  backdrop-filter: blur(4px);
+}
+
+html[data-theme] body :is(.workspace-modal-card, .shortcuts-modal-card, .dashboard-confirm-dialog, .kiln-setup) {
+  color: var(--kiln-text);
+  background: var(--kiln-shell);
+  border: 1px solid var(--kiln-field-border);
+  border-radius: 16px;
+  box-shadow: var(--kiln-panel-shadow);
+}
+
+/* Settings: a quiet side list, the open page marked with an orange bar. */
+html[data-theme] body .workspace-settings-nav {
+  background: var(--kiln-card);
+  border-right: 1px solid var(--kiln-hairline);
+}
+
+html[data-theme] body .workspace-settings-nav button {
+  color: var(--kiln-text-soft);
+  border-radius: 8px;
+}
+
+html[data-theme] body .workspace-settings-nav button:hover {
+  color: var(--kiln-text);
+  background: var(--kiln-shell);
+}
+
+html[data-theme] body .workspace-settings-nav button.active {
+  color: var(--kiln-text);
+  background: var(--kiln-shell);
+  box-shadow: inset 3px 0 0 var(--kiln-orange);
+  font-weight: 600;
+}
+
+html[data-theme] body .workspace-modal-footer {
+  background: var(--kiln-card);
+  border-top: 1px solid var(--kiln-hairline);
+}
+
+/* The inspector's fold-away cards all look alike: no colour per section, orange sliders. */
+html[data-theme] body .shape-inspector .property-card.property-card:has(> .property-card-header) {
+  background: var(--kiln-card);
+  box-shadow: none;
+}
+
+html[data-theme] body .shape-inspector .property-card.property-card:has(> .property-card-header) > .property-card-header {
+  color: var(--kiln-text);
+  font-weight: 600;
+}
+
+html[data-theme] body .shape-inspector .property-card.property-card:has(> .property-card-header) > .property-card-header:hover {
+  background: transparent;
+  color: var(--kiln-orange-text);
+}
+
+html[data-theme] body .shape-inspector .property-card.property-card:has(> .property-card-header) .range-control input[type="range"]::-webkit-slider-runnable-track {
+  background: linear-gradient(to right, var(--kiln-orange) 0 var(--slider-pos), var(--kiln-field-border) var(--slider-pos) 100%);
+}
+
+html[data-theme] body .shape-inspector .property-card.property-card:has(> .property-card-header) .range-control input[type="range"]::-webkit-slider-thumb {
+  border-color: var(--kiln-orange);
+}
+
+html[data-theme] body .shape-inspector .property-card.property-card:has(> .property-card-header) .range-control input[type="range"]::-moz-range-track {
+  background: var(--kiln-field-border);
+}
+
+html[data-theme] body .shape-inspector .property-card.property-card:has(> .property-card-header) .range-control input[type="range"]::-moz-range-progress {
+  background: var(--kiln-orange);
+}
+
+html[data-theme] body .shape-inspector .property-card.property-card:has(> .property-card-header) .range-control input[type="range"]::-moz-range-thumb {
+  border-color: var(--kiln-orange);
+}
+
+html[data-theme] body .shape-inspector .property-card.property-card:has(> .property-card-header) .check-property input {
+  accent-color: var(--kiln-orange);
+  --sw: var(--kiln-orange);
+}
+
+/* Object list: a selected row is lit steel with an orange bar, not a tinted block. */
+html[data-theme] body .outliner-panel .outliner-item {
+  border-radius: 8px;
+}
+
+html[data-theme] body .outliner-panel .outliner-item:hover {
+  background: var(--kiln-card);
+}
+
+html[data-theme] body .outliner-panel .outliner-item.selected {
+  color: var(--kiln-text);
+  background: color-mix(in srgb, var(--kiln-orange) 10%, var(--kiln-card));
+  box-shadow: inset 3px 0 0 var(--kiln-orange);
+}
+
+/* Settings rows: the name reads first, the explanation under it. */
+html[data-theme] body .workspace-modal-card .workspace-toggle-copy > span {
+  color: var(--kiln-text);
+  font-weight: 600;
+}
+
+html[data-theme] body .workspace-modal-card .workspace-toggle-copy small {
+  color: var(--kiln-text-muted);
+}
+
+html[data-theme] body .workspace-modal-card :is(h2, h3) {
+  font-family: var(--font-display);
+}
+
+/* Tool panels (fillet, chamfer, array, cable channel ...): the same title with the dot, pill-shaped quick picks. */
+html[data-theme] body .edge-modifier-header strong {
+  color: var(--kiln-text);
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+html[data-theme] body .edge-modifier-header strong::before {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 9px;
+  content: "";
+  vertical-align: 1px;
+  background: var(--kiln-orange);
+  border-radius: 50%;
+}
+
+html[data-theme] body .edge-modifier-header span {
+  color: var(--kiln-text-muted);
+}
+
+html[data-theme] body .edge-modifier-quick-actions button {
+  color: var(--kiln-text);
+  background: var(--kiln-field);
+  border: 1px solid var(--kiln-field-border);
+  border-radius: 999px;
+}
+
+html[data-theme] body .edge-modifier-quick-actions button:hover:not(:disabled) {
+  border-color: var(--kiln-orange);
+}
+
+/* While a tool panel is open on the right, the Kiln AI button steps aside so it never covers Apply. */
+body:has(:is(.edge-modifier-panel, .split-panel)) .claude-chat-launcher {
+  right: auto;
+  left: 76px;
+}

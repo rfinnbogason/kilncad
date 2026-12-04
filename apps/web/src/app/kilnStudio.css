@@ -1,0 +1,501 @@
+/*
+ * Kiln Studio: Kiln's own look, laid over the stylesheets the editor came with.
+ *
+ *   ground    steel greys, cool (hue ~212): #0B1015 #151B22 #1E2329 #3B4754 in the dark,
+ *             #EEF1F4 #F4F6F8 #FFFFFF #DDE2E8 in the light
+ *   accent    safety orange #ff6a00, for what is on, armed or the next step
+ *   measure   cyan #61D5E0 (dark) / #0B7F8C (light), for sizes and dimensions
+ *   type      Sora for names and headings, Inter for everything else
+ *   ribbon    one colour: steel icons, orange when a tool is armed (no rainbow of groups)
+ *
+ * Loaded last (layout.tsx), so it wins over the rules it replaces at the same specificity.
+ * The palette move of the older stylesheets was done once by scripts/kiln-recolor.mjs.
+ */
+
+:root {
+  --kiln-orange: #ff6a00;
+  --kiln-orange-strong: #e86100;
+  --kiln-orange-text: #c25100;
+  --kiln-on-orange: #0b1015;
+  --kiln-measure: #0b7f8c;
+  --font-ui: var(--font-kiln-ui), Inter, "Segoe UI", system-ui, sans-serif;
+  --font-display: var(--font-kiln-display), Sora, var(--font-ui);
+
+  --background: #eef1f4;
+  --foreground: #1e2329;
+  --topbar: #ffffff;
+  --subbar: #f4f6f8;
+  --panel: #ffffff;
+  --tile: #f4f6f8;
+  --tile-hover: #ffffff;
+  --border: #dde2e8;
+  --border-strong: #c7ced6;
+  --muted: #a3adb8;
+  --muted-strong: #5b6773;
+  --primary: var(--kiln-orange-strong);
+  --active-tab: var(--kiln-orange-strong);
+  --nav-text: #1e2329;
+  --workplane: #7d8b99;
+  --workplane-soft: rgba(125, 139, 153, 0.18);
+  --shadow: 0 2px 8px rgba(11, 16, 21, 0.1);
+
+  --toolbar-bg: #ffffff;
+  --toolbar-edge: #dde2e8;
+  --toolbar-divider: #e6eaee;
+  --toolbar-label: #5b6773;
+  --toolbar-icon: #1e2329;
+  --toolbar-icon-disabled: #c7ced6;
+  --toolbar-tile: #f4f6f8;
+  --toolbar-hover-bg: #eef1f4;
+  --toolbar-hover-ring: #c7ced6;
+
+  /* One colour for every group of tools. */
+  --group-neutral: var(--toolbar-icon);
+  --group-home: var(--toolbar-icon);
+  --group-clipboard: var(--toolbar-icon);
+  --group-history: var(--toolbar-icon);
+  --group-shapes: var(--toolbar-icon);
+  --group-visibility: var(--toolbar-icon);
+  --group-combine: var(--toolbar-icon);
+  --group-modify: var(--toolbar-icon);
+  --group-arrange: var(--toolbar-icon);
+  --group-manage: var(--toolbar-icon);
+  --group-help: var(--toolbar-icon);
+  --group-sketch: var(--toolbar-icon);
+}
+
+html[data-theme="dark"] {
+  --kiln-orange-text: #ff8e3d;
+  --kiln-measure: #61d5e0;
+
+  --background: #0b1015;
+  --foreground: #f4f6f8;
+  --topbar: #1e2329;
+  --subbar: #151b22;
+  --panel: #1e2329;
+  --tile: #151b22;
+  --tile-hover: #26303a;
+  --border: #2c3640;
+  --border-strong: #3b4754;
+  --muted: #5b6773;
+  --muted-strong: #9aa6b2;
+  --nav-text: #f4f6f8;
+  --shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+
+  --toolbar-bg: #1e2329;
+  --toolbar-edge: #3b4754;
+  --toolbar-divider: #2c3640;
+  --toolbar-label: #9aa6b2;
+  --toolbar-icon: #dde3e9;
+  --toolbar-icon-disabled: #3b4754;
+  --toolbar-tile: #151b22;
+  --toolbar-hover-bg: #2c3640;
+  --toolbar-hover-ring: #3b4754;
+  --group-neutral: var(--toolbar-icon);
+}
+
+/* Type */
+body,
+button,
+input,
+select,
+textarea {
+  font-family: var(--font-ui);
+}
+
+h1,
+h2,
+h3,
+.dashboard-brand-name,
+.toolbar-project-name-field input,
+.kiln-setup h2,
+.claude-chat-header strong {
+  font-family: var(--font-display);
+}
+
+/* The wordmark: KILN, italic and heavy, as in the mark. */
+.dashboard-brand-name {
+  color: var(--foreground);
+  font-size: 22px;
+  font-style: italic;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.dashboard-brand .dashboard-tagline {
+  color: var(--muted-strong);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.dashboard-topbar {
+  background: var(--topbar);
+  border-bottom: 1px solid var(--border-strong);
+}
+
+/* The ribbon: steel, with orange only for what is armed. */
+.toolbar-section-label {
+  color: var(--toolbar-label);
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.toolbar-icon {
+  border-radius: 6px;
+}
+
+.toolbar-icon.active,
+html[data-theme="dark"] .toolbar-icon.active {
+  background: var(--kiln-orange);
+  box-shadow: none;
+  color: var(--kiln-on-orange);
+}
+
+.toolbar-icon.active .toolbar-sprite-icon,
+.toolbar-icon.active .vector-toolbar-sprite-icon {
+  filter: brightness(0);
+  opacity: 0.9;
+}
+
+.toolbar-section[data-collapsed] .toolbar-collapse-trigger::before,
+.shape-menu-trigger::before {
+  background-color: var(--border-strong);
+}
+
+/* Primary actions: orange with dark text, never orange text on orange. */
+.kiln-setup-primary,
+.dashboard-primary,
+.primary-button {
+  background: var(--kiln-orange);
+  border-color: var(--kiln-orange);
+  color: var(--kiln-on-orange);
+  font-weight: 700;
+}
+
+.kiln-setup-primary:hover,
+.dashboard-primary:hover,
+.primary-button:hover {
+  background: var(--kiln-orange-strong);
+  border-color: var(--kiln-orange-strong);
+}
+
+/* Focus rings in the measure colour, like the mockup. */
+:where(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--kiln-measure);
+  outline-offset: 2px;
+}
+
+/* Kiln AI: a docked panel with a status dot, as in Kiln Studio. */
+.claude-chat {
+  background: var(--panel);
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+
+.claude-chat-header {
+  background: var(--panel);
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.claude-chat-header > svg:first-child {
+  color: var(--kiln-orange);
+}
+
+.claude-chat-launcher {
+  background: var(--kiln-orange);
+  color: var(--kiln-on-orange);
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+.claude-chat-message.user {
+  background: var(--border-strong);
+  color: var(--foreground);
+  border-radius: 10px 10px 2px 10px;
+}
+
+.claude-chat-input button[type="submit"] {
+  background: var(--kiln-orange);
+  color: var(--kiln-on-orange);
+}
+
+/* The start page's hero (KilnHero.tsx): a steel panel on a blueprint grid, the part drawn to size. */
+.kiln-hero {
+  --hero-ground: #151b22;
+  --hero-text: #f4f6f8;
+  --hero-soft: #c7ced6;
+  --hero-line: #2c3640;
+  --hero-measure: #61d5e0;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);
+  align-items: center;
+  gap: 24px 40px;
+  margin: 0 0 20px;
+  padding: 36px 40px;
+  overflow: hidden;
+  color: var(--hero-text);
+  background-color: var(--hero-ground);
+  background-image:
+    linear-gradient(var(--hero-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--hero-line) 1px, transparent 1px);
+  background-size: 28px 28px;
+  background-position: -1px -1px;
+  border: 1px solid #3b4754;
+  border-radius: 16px;
+}
+
+/* The grid fades out behind the words so they stay easy to read. */
+.kiln-hero::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: linear-gradient(90deg, var(--hero-ground) 35%, rgba(21, 27, 34, 0.55) 70%, rgba(21, 27, 34, 0.2));
+  pointer-events: none;
+}
+
+.kiln-hero > * {
+  position: relative;
+}
+
+.kiln-hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  color: var(--hero-soft);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.kiln-hero-kicker::before {
+  width: 8px;
+  height: 8px;
+  content: "";
+  background: var(--kiln-orange);
+  border-radius: 50%;
+}
+
+.kiln-hero h1 {
+  margin: 0;
+  color: var(--hero-text);
+  font-family: var(--font-display);
+  font-size: clamp(34px, 4.4vw, 56px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+.kiln-hero h1 span {
+  color: var(--kiln-orange);
+  font-style: italic;
+}
+
+.kiln-hero-lead {
+  max-width: 34em;
+  margin: 14px 0 0;
+  color: var(--hero-soft);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.kiln-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.kiln-hero-primary,
+.kiln-hero-secondary {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 20px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease, transform 120ms ease;
+}
+
+.kiln-hero-primary {
+  color: var(--kiln-on-orange);
+  background: var(--kiln-orange);
+  border: 1px solid var(--kiln-orange);
+}
+
+.kiln-hero-primary:hover {
+  background: #ff7f24;
+  transform: translateY(-1px);
+}
+
+.kiln-hero-secondary {
+  color: var(--hero-text);
+  background: rgba(11, 16, 21, 0.6);
+  border: 1px solid #83909d;
+}
+
+.kiln-hero-secondary:hover {
+  border-color: var(--hero-text);
+}
+
+.kiln-hero-try {
+  margin-top: 26px;
+}
+
+.kiln-hero-try-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--hero-soft);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.kiln-hero-try ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kiln-hero-try button {
+  display: grid;
+  grid-template-columns: auto auto;
+  grid-template-rows: auto auto;
+  align-items: center;
+  column-gap: 14px;
+  padding: 9px 14px;
+  color: var(--hero-text);
+  text-align: left;
+  background: rgba(11, 16, 21, 0.72);
+  border: 1px solid #3b4754;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: border-color 120ms ease;
+}
+
+.kiln-hero-try button strong {
+  font-size: 14px;
+}
+
+.kiln-hero-try button span {
+  grid-row: 2;
+  color: var(--hero-soft);
+  font-size: 12px;
+}
+
+.kiln-hero-try button svg {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  color: var(--kiln-orange);
+}
+
+.kiln-hero-try button:hover {
+  border-color: var(--kiln-orange);
+}
+
+.kiln-hero-art {
+  width: 100%;
+  max-height: 300px;
+}
+
+.kiln-hero-plate path {
+  fill: none;
+  stroke: #3b4754;
+  stroke-width: 1;
+}
+
+.kiln-hero-plate path:first-child {
+  fill: rgba(30, 35, 41, 0.85);
+}
+
+.kiln-hero-part path,
+.kiln-hero-part ellipse {
+  stroke: #0b1015;
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+
+.kiln-hero-part .top { fill: #dde3e9; }
+.kiln-hero-part .wall { fill: #aeb8c2; }
+.kiln-hero-part .side-a { fill: #8e99a5; }
+.kiln-hero-part .side-b { fill: #6e7a87; }
+.kiln-hero-part .rib { fill: #ff6a00; }
+.kiln-hero-part .hole { fill: #151b22; }
+
+.kiln-hero-dims path {
+  fill: none;
+  stroke: var(--hero-measure);
+  stroke-width: 1.4;
+}
+
+.kiln-hero-dims text {
+  fill: var(--hero-measure);
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 14px;
+}
+
+.kiln-hero-dims text.small {
+  font-size: 11px;
+}
+
+@media (max-width: 860px) {
+  .kiln-hero {
+    grid-template-columns: 1fr;
+    padding: 28px 22px;
+  }
+
+  .kiln-hero-art {
+    max-height: 220px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kiln-hero-primary:hover {
+    transform: none;
+  }
+}
+
+/* The start page's tiles: steel cards, the new-design tile in orange. */
+.dashboard-action-tile {
+  border-radius: 12px;
+}
+
+.dashboard-action-tile.create .dashboard-action-icon {
+  color: var(--kiln-on-orange);
+  background: var(--kiln-orange);
+}
+
+/* Tool groups: quiet steel trays with a hairline, not outlined pills. */
+.toolbar-title-help,
+.toolbar-section-tools,
+.toolbar-section .action-buttons,
+.toolbar-section[data-collapsed] .toolbar-section-tools {
+  background: var(--toolbar-tile);
+  border: 1px solid var(--toolbar-edge);
+  border-radius: 10px;
+}
+
+html[data-theme="dark"] .toolbar-title-help,
+html[data-theme="dark"] .toolbar-section-tools,
+html[data-theme="dark"] .toolbar-section .action-buttons {
+  background: #151b22;
+  border-color: #2c3640;
+}
+
+.toolbar-section:hover .toolbar-section-label {
+  color: var(--kiln-orange-text);
+}

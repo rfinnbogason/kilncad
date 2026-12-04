@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /store.php
+Disallow: /kontakt.php
+
+Sitemap: https://kiln.example/sitemap.xml

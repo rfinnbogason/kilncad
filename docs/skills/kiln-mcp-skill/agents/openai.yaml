@@ -1,0 +1,4 @@
+interface:
+  display_name: "Kiln MCP Skill"
+  short_description: "Control live Kiln editor tabs"
+  default_prompt: "Use $kiln-mcp-skill to inspect the live Kiln scene and modify selected objects."

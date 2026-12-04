@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "kiln": {
+      "command": "node",
+      "args": ["scripts/kiln-mcp-server.mjs"]
+    }
+  }
+}
