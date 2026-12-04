@@ -52,3 +52,23 @@ describe("same-origin check behind a reverse proxy", () => {
     expect(allowedOrigins({})).toEqual([]);
   });
 });
+
+describe("originMatchesRequest in Kiln on this computer", () => {
+  const desktop = { KILN_DESKTOP: "1", HOSTNAME: "127.0.0.1" };
+
+  // DNS rebinding: a GET carries no Origin, so only the Host header gives the website away.
+  it("refuses a rebound request from another site's name", () => {
+    const rebound = new Request("http://127.0.0.1:3000/api/project-thumbnail?id=1", { headers: { host: "evil.test:3000" } });
+    expect(originMatchesRequest(rebound, desktop)).toBe(false);
+  });
+
+  it("still accepts Kiln's own page", () => {
+    const own = new Request("http://127.0.0.1:3000/api/project-thumbnail?id=1", { headers: { host: "127.0.0.1:3000" } });
+    expect(originMatchesRequest(own, desktop)).toBe(true);
+  });
+
+  it("leaves servers on the network to the proxy rules", () => {
+    const nas = new Request("http://0.0.0.0:3000/api/project-thumbnail?id=1", { headers: { host: "nas.lan:3000" } });
+    expect(originMatchesRequest(nas, {})).toBe(true);
+  });
+});

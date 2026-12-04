@@ -33,6 +33,18 @@ describe("isLocalRequest", () => {
     expect(isLocalRequest(request("http://localhost:3000/api/kiln-mcp", { origin: "http://example.com:3000" }))).toBe(false);
   });
 
+  // DNS rebinding: a website points its own name at 127.0.0.1. The server still builds request.url
+  // from its own address, but the browser's Host header carries the website's name.
+  it("rejects a rebound request whose Host header names another site", () => {
+    expect(isLocalRequest(new Request("http://127.0.0.1:3000/api/kiln-setup", { headers: { host: "evil.test:3000", "sec-fetch-site": "same-origin" } }))).toBe(false);
+  });
+
+  it("accepts a Host header that names this computer", () => {
+    for (const host of ["127.0.0.1:3000", "localhost:3000", "[::1]:3000"]) {
+      expect(isLocalRequest(new Request("http://127.0.0.1:3000/api/kiln-setup", { headers: { host } }))).toBe(true);
+    }
+  });
+
   it("rejects a request whose own host is not local", () => {
     expect(isLocalRequest(request("http://example.com:3000/api/kiln-mcp"))).toBe(false);
   });

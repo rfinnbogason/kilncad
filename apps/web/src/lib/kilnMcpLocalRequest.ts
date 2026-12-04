@@ -1,8 +1,25 @@
 const LOCAL_HOSTS = new Set(["localhost", "127.0.0.1", "::1", "[::1]"]);
 
+/**
+ * Whether the Host header the browser sent names this computer. Defends against DNS rebinding: a website
+ * can point its own name at 127.0.0.1, and the browser then treats Kiln's server as that site, sends no
+ * Origin on a GET and calls it same-origin. request.url can't tell, because the server builds it from its
+ * own bind address, but the Host header still carries the website's name. No Host header (tests, some
+ * non-browser clients) is left to the other checks.
+ */
+export function hostHeaderIsLocal(request: Request) {
+  const host = request.headers.get("host");
+  if (!host) return true;
+  try {
+    return LOCAL_HOSTS.has(new URL(`http://${host}`).hostname);
+  } catch {
+    return false;
+  }
+}
+
 export function isLocalRequest(request: Request) {
   const requestUrl = new URL(request.url);
-  if (!LOCAL_HOSTS.has(requestUrl.hostname)) {
+  if (!LOCAL_HOSTS.has(requestUrl.hostname) || !hostHeaderIsLocal(request)) {
     return false;
   }
 

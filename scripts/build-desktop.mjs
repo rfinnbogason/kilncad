@@ -178,7 +178,7 @@ if (args.has("--installer") || args.has("--app")) {
   step("Building Kiln.exe");
   const appOut = join(outRoot, ".kiln-app");
   rmSync(appOut, { recursive: true, force: true });
-  run(`dotnet build "${join(root, "scripts", "desktop", "windows-app", "KilnApp.csproj")}" -c Release -o "${appOut}" --nologo -v q`);
+  run(`dotnet build "${join(root, "scripts", "desktop", "windows-app", "KilnApp.csproj")}" -c Release -p:Version=${version} -o "${appOut}" --nologo -v q`);
   // The window uses the WinForms control and the x64 loader; the WPF control and other platforms' loaders are unused.
   for (const file of ["Kiln.exe", "Kiln.exe.config", "Microsoft.Web.WebView2.Core.dll", "Microsoft.Web.WebView2.WinForms.dll", "WebView2Loader.dll"]) {
     cpSync(join(appOut, file), join(out, file));

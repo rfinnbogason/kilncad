@@ -88,6 +88,8 @@ Name: "{autodesktop}\Kiln"; Filename: "{app}\Kiln.exe"; AppUserModelID: "Kiln.Ap
 
 [Run]
 Filename: "{app}\Kiln.exe"; Description: "Open Kiln now"; Flags: nowait postinstall skipifsilent
+; An update Kiln started itself runs silently: open Kiln again when it's done.
+Filename: "{app}\Kiln.exe"; Flags: nowait; Check: WizardSilent
 
 [UninstallRun]
 ; Stop a running Kiln before its files are removed.

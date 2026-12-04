@@ -1,6 +1,7 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { NextRequest, NextResponse } from "next/server";
+import { hostHeaderIsLocal } from "@/lib/kilnMcpLocalRequest";
 
 export const revalidate = false;
 
@@ -20,7 +21,8 @@ function sanitizeFileName(value: unknown) {
 
 function isLocalSameOriginRequest(request: Request) {
   const requestUrl = new URL(request.url);
-  if (!LOCAL_HOSTS.has(requestUrl.hostname)) {
+  // hostHeaderIsLocal: refuse DNS rebinding (see kilnMcpLocalRequest.ts).
+  if (!LOCAL_HOSTS.has(requestUrl.hostname) || !hostHeaderIsLocal(request)) {
     return false;
   }
 

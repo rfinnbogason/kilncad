@@ -53,6 +53,28 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: true
   },
+  // Don't name the framework in every response (no need to tell a scanner which exploits to try).
+  poweredByHeader: false,
+  // Security headers for the server builds (a static export has no server to send them; its host sets its own).
+  // Kiln's own pages may frame each other (previews), no other site may frame Kiln (clickjacking a local app
+  // that can change AI settings); browsers must not guess file types; links out don't carry Kiln's address.
+  ...(isStaticExport
+    ? {}
+    : {
+        async headers() {
+          return [
+            {
+              source: "/:path*",
+              headers: [
+                { key: "X-Frame-Options", value: "SAMEORIGIN" },
+                { key: "Content-Security-Policy", value: "frame-ancestors 'self'" },
+                { key: "X-Content-Type-Options", value: "nosniff" },
+                { key: "Referrer-Policy", value: "no-referrer" },
+              ],
+            },
+          ];
+        },
+      }),
   ...(typesCheckedElsewhere ? { typescript: { ignoreBuildErrors: true } } : {}),
   // Next.js 16 builds with Turbopack by default and refuses a `webpack` hook
   // without a `turbopack` entry. The empty entry accepts Turbopack's defaults

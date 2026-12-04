@@ -24,6 +24,9 @@ namespace Kiln
         private StreamWriter log;
 
         internal string LogFile { get; private set; }
+
+        /// <summary>Raised (on a worker thread) when the server process ends.</summary>
+        internal event Action Exited;
         internal bool OwnsServer => process != null;
 
         internal enum PortState { Free, Kiln, OtherProgram }
@@ -76,12 +79,15 @@ namespace Kiln
                 throw new InvalidOperationException("Some of Kiln's files are missing. Reinstall Kiln from kilncad.com/download.");
             }
 
-            string logs = Path.Combine(Program.DataFolder, "logs");
-            Directory.CreateDirectory(logs);
-            LogFile = Path.Combine(logs, "server.log");
-            // Keep the log small: start a fresh one when the last grew past 2 MB.
-            if (File.Exists(LogFile) && new FileInfo(LogFile).Length > 2 * 1024 * 1024) File.Delete(LogFile);
-            log = new StreamWriter(LogFile, true) { AutoFlush = true };
+            if (log == null)
+            {
+                string logs = Path.Combine(Program.DataFolder, "logs");
+                Directory.CreateDirectory(logs);
+                LogFile = Path.Combine(logs, "server.log");
+                // Keep the log small: start a fresh one when the last grew past 2 MB.
+                if (File.Exists(LogFile) && new FileInfo(LogFile).Length > 2 * 1024 * 1024) File.Delete(LogFile);
+                log = new StreamWriter(LogFile, true) { AutoFlush = true };
+            }
             log.WriteLine();
             log.WriteLine("==== Kiln started " + DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + " ====");
 
@@ -108,7 +114,9 @@ namespace Kiln
             };
             foreach (var pair in environment) info.EnvironmentVariables[pair.Key] = pair.Value;
 
+            if (job != IntPtr.Zero) { CloseHandle(job); job = IntPtr.Zero; }
             process = new Process { StartInfo = info, EnableRaisingEvents = true };
+            process.Exited += (sender, e) => Exited?.Invoke();
             process.OutputDataReceived += (sender, e) => Write(e.Data);
             process.ErrorDataReceived += (sender, e) => Write(e.Data);
             process.Start();

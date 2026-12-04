@@ -27,6 +27,13 @@ namespace Kiln
         [STAThread]
         private static int Main(string[] args)
         {
+            // Release check (scripts/release.mjs): does this Kiln accept that installer's signature? No window.
+            if (args.Length == 4 && args[0] == "--verify-update")
+            {
+                string signature = File.ReadAllText(args[3]);
+                return Updater.SignatureMatches(args[1], args[2], signature) ? 0 : 1;
+            }
+
             string openUrl = null;
             for (int i = 0; i < args.Length - 1; i++)
             {

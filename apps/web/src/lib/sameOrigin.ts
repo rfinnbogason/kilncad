@@ -1,3 +1,6 @@
+import { isDesktopServer } from "@/lib/kilnLocalApp";
+import { hostHeaderIsLocal } from "@/lib/kilnMcpLocalRequest";
+
 type Environment = Record<string, string | undefined>;
 
 /**
@@ -18,6 +21,9 @@ export function allowedOrigins(env: Environment = process.env) {
  * app thinking it runs on plain http; an https Origin on the very same host is then still this site.
  */
 export function originMatchesRequest(request: Request, env: Environment = process.env) {
+  // In Kiln on this computer the server only ever answers its own address: refuse a website that pointed
+  // its name at 127.0.0.1 (DNS rebinding), which would otherwise pass as same-origin below.
+  if (isDesktopServer(env as NodeJS.ProcessEnv) && !hostHeaderIsLocal(request)) return false;
   const origin = request.headers.get("origin");
   if (!origin) return true;
   try {

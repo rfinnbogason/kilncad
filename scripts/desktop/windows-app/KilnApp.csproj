@@ -17,6 +17,8 @@
     <RootNamespace>Kiln</RootNamespace>
     <ApplicationIcon>..\art\kiln.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- build-desktop.mjs passes the app's version (package.json); Updater compares releases against it. -->
+    <Version Condition="'$(Version)' == ''">0.0.0</Version>
     <Product>Kiln</Product>
     <Company>Kiln</Company>
     <Description>Kiln</Description>
@@ -27,6 +29,10 @@
   </PropertyGroup>
   <ItemGroup>
     <EmbeddedResource Include="..\art\splash.png" LogicalName="Kiln.splash.png" />
+    <EmbeddedResource Include="..\update-public-key.txt" LogicalName="Kiln.update-public-key.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="System.Web.Extensions" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />

@@ -74,6 +74,81 @@ namespace Kiln
             // Dark title bar, to match Kiln (Windows 10 20H1 and later; ignored elsewhere).
             int dark = 1;
             DwmSetWindowAttribute(Handle, 20, ref dark, sizeof(int));
+            // "Check for updates…" and "About Kiln" in the title bar's menu (right-click the title bar or Alt+Space).
+            IntPtr menu = GetSystemMenu(Handle, false);
+            AppendMenu(menu, 0x800 /* MF_SEPARATOR */, 0, null);
+            AppendMenu(menu, 0, MenuCheckUpdates, "Check for updates…");
+            AppendMenu(menu, 0, MenuAbout, "About Kiln");
+        }
+
+        private const int MenuCheckUpdates = 0x1001;
+        private const int MenuAbout = 0x1002;
+
+        protected override void WndProc(ref Message m)
+        {
+            const int WM_SYSCOMMAND = 0x112;
+            if (m.Msg == WM_SYSCOMMAND)
+            {
+                int id = m.WParam.ToInt32() & 0xFFFF;
+                if (id == MenuCheckUpdates) { _ = CheckForUpdates(true); return; }
+                if (id == MenuAbout)
+                {
+                    MessageBox.Show(this, "Kiln " + Updater.Format(Updater.Current) + "\n\n3D design for 3D printing.\nhttps://kilncad.com\n\nFree software under the GNU AGPL 3.0.", "About Kiln", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    return;
+                }
+            }
+            base.WndProc(ref m);
+        }
+
+        // Updates: once soon after Kiln opens, then once a day while it stays open.
+        private System.Windows.Forms.Timer updateTimer;
+        private bool checkingUpdates;
+
+        private void ScheduleUpdateChecks()
+        {
+            Updater.CleanUp();
+            updateTimer = new System.Windows.Forms.Timer { Interval = 20 * 1000 };
+            updateTimer.Tick += async (sender, e) =>
+            {
+                updateTimer.Interval = 24 * 60 * 60 * 1000;
+                await CheckForUpdates(false);
+            };
+            updateTimer.Start();
+        }
+
+        private async Task CheckForUpdates(bool userAsked)
+        {
+            if (checkingUpdates || closing) return;
+            checkingUpdates = true;
+            try
+            {
+                Updater.Release release = null;
+                try { release = await Updater.FindNewer(); }
+                catch (Exception)
+                {
+                    // Offline or GitHub unreachable: try again next time, and only say so when asked.
+                    if (userAsked) MessageBox.Show(this, "Kiln couldn't check for updates. Check your internet connection and try again.", "Kiln", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    return;
+                }
+                if (release == null)
+                {
+                    if (userAsked) MessageBox.Show(this, "Kiln " + Updater.Format(Updater.Current) + " is the newest version.", "Kiln", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    return;
+                }
+                if (!userAsked && Updater.Skipped == Updater.Format(release.Version)) return;
+                using (var dialog = new UpdateDialog(release))
+                {
+                    if (dialog.ShowDialog(this) == DialogResult.OK && dialog.Installer != null)
+                    {
+                        Updater.Install(dialog.Installer);
+                        Close();
+                    }
+                }
+            }
+            finally
+            {
+                checkingUpdates = false;
+            }
         }
 
         protected override async void OnShown(EventArgs e)
@@ -86,6 +161,8 @@ namespace Kiln
             {
                 await StartServer();
                 await StartBrowser();
+                server.Exited += () => { if (!closing) BeginInvoke((Action)(async () => await RestartEngine())); };
+                ScheduleUpdateChecks();
             }
             catch (UserFacingException problem)
             {
@@ -154,11 +231,8 @@ namespace Kiln
             };
             core.NavigationCompleted += (sender, e) =>
             {
-                if (!web.Visible)
-                {
-                    web.Visible = true;
-                    splash.Visible = false;
-                }
+                web.Visible = true;
+                splash.Visible = false;
             };
             core.ProcessFailed += (sender, e) =>
             {
@@ -169,6 +243,36 @@ namespace Kiln
                 }
             };
             core.Navigate(firstUrl);
+        }
+
+        // Kiln's engine stopped while the window is open (a crash, or ended from Task Manager): start it again
+        // and reload, up to three times in ten minutes, rather than leaving a broken window.
+        private readonly System.Collections.Generic.List<DateTime> restarts = new System.Collections.Generic.List<DateTime>();
+
+        private async Task RestartEngine()
+        {
+            if (closing || !server.OwnsServer) return;
+            restarts.RemoveAll(t => DateTime.Now - t > TimeSpan.FromMinutes(10));
+            if (restarts.Count >= 3)
+            {
+                Fail("Kiln's engine keeps stopping.\n\nOpen Kiln again. If it keeps happening, email support@kilncad.com and attach this file:\n" + server.LogFile, null);
+                return;
+            }
+            restarts.Add(DateTime.Now);
+            status.Text = "Restarting Kiln…";
+            splash.Visible = true;
+            splash.BringToFront();
+            try
+            {
+                server.Start();
+                if (!await server.WaitUntilReady()) throw new InvalidOperationException();
+                web.CoreWebView2?.Reload();
+                splash.Visible = false;
+            }
+            catch (Exception)
+            {
+                Fail("Kiln's engine stopped and couldn't restart. Open Kiln again.", null);
+            }
         }
 
         private void Fail(string message, string helpUrl)
@@ -294,6 +398,12 @@ namespace Kiln
 
         [DllImport("user32.dll")]
         private static extern bool SetForegroundWindow(IntPtr window);
+
+        [DllImport("user32.dll")]
+        private static extern IntPtr GetSystemMenu(IntPtr window, bool revert);
+
+        [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+        private static extern bool AppendMenu(IntPtr menu, int flags, int id, string text);
     }
 
     /// <summary>A problem the user can act on, with an optional page that helps.</summary>
